@@ -1,16 +1,19 @@
 import '../styles/main.css';
-import heroVisualImg from '../assets/images/hero-visual.jpg';
-import solutionAgentImg from '../assets/images/solution-agent.jpg';
-import solutionSoftwareImg from '../assets/images/solution-software.jpg';
-import solutionWorkflowImg from '../assets/images/solution-workflow.jpg';
-import { initShell, setParticleForm } from '../components/shell';
-import { CORE_SERVICES, DELIVERY_GUARANTEES, type CoreServiceSpec } from '../data/services';
+import serviceAiImg from '../assets/images/service-ai.jpg';
+import serviceMiniprogramImg from '../assets/images/service-miniprogram.jpg';
+import serviceProductImg from '../assets/images/service-product.jpg';
+import serviceSystemImg from '../assets/images/service-system.jpg';
+import serviceWebImg from '../assets/images/service-web.jpg';
+import { enhanceSpotlightCards, initScrollReveals, initShell, setParticleForm } from '../components/shell';
+import type { ServiceKey } from '../data/home';
+import { CORE_SERVICES, DELIVERY_GUARANTEES } from '../data/services';
 
-const SERVICE_VISUALS: Record<CoreServiceSpec['id'], { src: string; alt: string }> = {
-  software: { src: solutionSoftwareImg, alt: '企业软件开发模块化架构视觉图' },
-  agent: { src: solutionAgentImg, alt: '企业 AI Agent 知识检索视觉图' },
-  automation: { src: solutionWorkflowImg, alt: '工作流自动化连接视觉图' },
-  web: { src: heroVisualImg, alt: '企业官网建设三维架构视觉图' }
+const SERVICE_VISUALS: Record<ServiceKey, { src: string; alt: string }> = {
+  product: { src: serviceProductImg, alt: '产品梳理与原型规划视觉' },
+  web: { src: serviceWebImg, alt: 'Web 官网与互动应用视觉' },
+  miniprogram: { src: serviceMiniprogramImg, alt: '小程序定制开发视觉' },
+  system: { src: serviceSystemImg, alt: '业务后台与管理系统视觉' },
+  ai: { src: serviceAiImg, alt: 'AI Agent 与工作流自动化视觉' }
 };
 
 function renderServices(): void {
@@ -21,44 +24,42 @@ function renderServices(): void {
     const visual = SERVICE_VISUALS[service.id];
     const imageFirst = index % 2 === 1;
 
-    return `<section id="${service.id}" data-particle-form="${index}" class="holo-surface rounded-3xl p-6 sm:p-10 lg:p-12 scroll-mt-24">
-      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+    return `<section id="${service.id}" data-particle-form="${index}" class="specular-frame reveal-target rounded-2xl p-6 sm:p-10 lg:p-12 scroll-mt-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <div class="lg:col-span-6 ${imageFirst ? 'lg:order-2' : ''}">
-          <div class="inline-flex items-center gap-2 text-xs font-mono text-sky-400">
-            <span>0${index + 1}</span>
-            <span>//</span>
+          <div class="inline-flex items-center gap-2.5 text-xs text-zinc-400">
+            <span class="font-mono text-[#E4D5B7]">${service.number}</span>
+            <span>·</span>
             <span>${service.subtitle}</span>
           </div>
-          <h2 class="mt-2.5 text-2xl sm:text-3xl font-bold tracking-tight text-white">${service.title}</h2>
-          <p class="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">${service.description}</p>
+          <h2 class="mt-2.5 text-2xl sm:text-[28px] font-semibold tracking-tight text-white">${service.title}</h2>
+          <p class="mt-4 text-sm sm:text-[15px] text-zinc-400 leading-[1.8]">${service.description}</p>
 
-          <ul class="mt-6 space-y-3">
+          <ul class="mt-6 space-y-2.5">
             ${service.points
               .map(
-                (point) => `<li class="flex items-start gap-2.5 text-sm text-slate-300 leading-relaxed">
-                  <svg aria-hidden="true" class="w-4 h-4 text-sky-400 shrink-0 mt-1" viewBox="0 0 20 20" fill="currentColor">
-                    <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
-                  </svg>
+                (point) => `<li class="flex items-start gap-2.5 text-sm text-zinc-300 leading-relaxed">
+                  <span aria-hidden="true" class="text-[#E4D5B7] shrink-0">—</span>
                   <span>${point}</span>
                 </li>`
               )
               .join('')}
           </ul>
 
-          <p class="mt-6 pt-5 border-t border-slate-800 text-xs sm:text-sm text-slate-400">
-            <strong class="font-semibold text-slate-200">常见交付内容：</strong>${service.deliverable}
+          <p class="mt-6 pt-5 border-t border-white/[0.07] text-xs sm:text-[13px] text-zinc-400 leading-relaxed">
+            <strong class="font-medium text-zinc-200">常见交付物：</strong>${service.deliverable}
           </p>
 
           <div class="mt-6">
-            <a href="about.html?service=${service.serviceQuery}#contact" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold transition-all">
-              <span>咨询此项服务</span>
+            <a href="about.html?service=${service.serviceQuery}#contact" class="btn-fx btn-primary inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold">
+              <span>咨询此项业务</span>
               <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>
 
         <div class="lg:col-span-6 ${imageFirst ? 'lg:order-1' : ''}">
-          <div class="rounded-2xl overflow-hidden bg-[#070B18] border border-slate-700/80 shadow-2xl">
+          <div class="rounded-xl overflow-hidden bg-[#0B0C10] border border-white/[0.08]">
             <img src="${visual.src}" alt="${visual.alt}" class="w-full aspect-video object-cover block" />
           </div>
         </div>
@@ -66,11 +67,9 @@ function renderServices(): void {
     </section>`;
   }).join('');
 
-  // 鼠标移入不同服务板块时，联动改变三维粒子背景拓扑形态
   container.querySelectorAll<HTMLElement>('[data-particle-form]').forEach((sec) => {
     sec.addEventListener('mouseenter', () => {
-      const idx = Number(sec.dataset.particleForm ?? 0);
-      setParticleForm(idx);
+      setParticleForm(Number(sec.dataset.particleForm ?? 0));
     });
   });
 }
@@ -80,11 +79,11 @@ function renderGuarantees(): void {
   if (!grid) return;
 
   grid.innerHTML = DELIVERY_GUARANTEES.map(
-    (item, idx) => `<div class="p-6">
+    (item, idx) => `<div class="studio-card reveal-target rounded-2xl p-6">
       <div class="relative z-10">
-        <span class="text-xs font-mono text-sky-400">0${idx + 1} // GUARANTEE</span>
-        <h3 class="mt-3 text-lg font-bold text-white">${item.title}</h3>
-        <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">${item.description}</p>
+        <span class="text-xs font-mono text-[#E4D5B7]">0${idx + 1}</span>
+        <h3 class="mt-3 text-base font-semibold text-white">${item.title}</h3>
+        <p class="mt-2 text-sm text-zinc-400 leading-[1.75]">${item.description}</p>
       </div>
     </div>`
   ).join('');
@@ -93,3 +92,5 @@ function renderGuarantees(): void {
 renderServices();
 renderGuarantees();
 initShell(1);
+enhanceSpotlightCards();
+initScrollReveals();

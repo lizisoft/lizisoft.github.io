@@ -1,10 +1,8 @@
 import '../styles/main.css';
 import {
-  enhanceCardsAndTilt,
-  enhanceInteractiveButtons,
+  enhanceSpotlightCards,
   initScrollReveals,
   initShell,
-  scrambleText,
   setParticleForm,
   showToast
 } from '../components/shell';
@@ -45,10 +43,10 @@ function initProjectPage(): void {
   };
 
   const renderSectionHeading = (heading: string, subtitle: string, rightSlot = '') =>
-    `<div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-slate-800/80">
+    `<div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-white/[0.07]">
       <div>
-        <h2 class="text-lg font-bold text-white">${heading}</h2>
-        <p class="mt-1 text-xs sm:text-sm text-slate-400">${subtitle}</p>
+        <h2 class="text-base sm:text-lg font-semibold text-white">${heading}</h2>
+        <p class="mt-1 text-xs sm:text-[13px] text-zinc-400">${subtitle}</p>
       </div>
       ${rightSlot}
     </div>`;
@@ -57,70 +55,70 @@ function initProjectPage(): void {
     if (activeView === 'overview') {
       return `${renderSectionHeading('项目总览', '集中查看项目进展、待确认事项与操作留痕联动。')}
       <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="rounded-xl bg-slate-900/85 border border-slate-800/80 p-4">
-          <p class="text-xs text-slate-400">进行中项目</p>
-          <p class="mt-1 text-2xl font-bold text-white tabular-nums">03</p>
+        <div class="rounded-xl bg-white/[0.03] border border-white/[0.07] p-4">
+          <p class="text-xs text-zinc-400">进行中项目</p>
+          <p class="mt-1 text-2xl font-semibold text-white tabular-nums">03</p>
         </div>
-        <div class="rounded-xl bg-slate-900/85 border border-slate-800/80 p-4">
-          <p class="text-xs text-slate-400">待确认任务</p>
-          <p class="mt-1 text-2xl font-bold tabular-nums ${taskDone ? 'text-emerald-400' : 'text-sky-400'}">${taskDone ? '00' : '01'}</p>
+        <div class="rounded-xl bg-white/[0.03] border border-white/[0.07] p-4">
+          <p class="text-xs text-zinc-400">待确认任务</p>
+          <p class="mt-1 text-2xl font-semibold tabular-nums ${taskDone ? 'text-emerald-400' : 'text-[#E4D5B7]'}">${taskDone ? '00' : '01'}</p>
         </div>
-        <div class="rounded-xl bg-slate-900/85 border border-slate-800/80 p-4">
-          <p class="text-xs text-slate-400">操作记录</p>
-          <p class="mt-1 text-2xl font-bold text-white tabular-nums">${taskDone ? '04' : '03'}</p>
+        <div class="rounded-xl bg-white/[0.03] border border-white/[0.07] p-4">
+          <p class="text-xs text-zinc-400">操作记录</p>
+          <p class="mt-1 text-2xl font-semibold text-white tabular-nums">${taskDone ? '04' : '03'}</p>
         </div>
       </div>
 
       <div class="mt-6 flex items-center justify-between">
-        <h3 class="text-sm font-bold text-slate-200">我的待办任务</h3>
-        <button type="button" data-goto="tasks" class="text-xs font-semibold text-sky-400 hover:text-sky-300">进入任务确认 →</button>
+        <h3 class="text-sm font-semibold text-zinc-200">我的待办任务</h3>
+        <button type="button" data-goto="tasks" class="text-xs font-medium text-[#E4D5B7] hover:text-white transition-colors">进入任务确认 →</button>
       </div>
-      <div class="mt-3 divide-y divide-slate-800/80 border border-slate-800/80 bg-slate-900/50 rounded-xl text-sm">
+      <div class="mt-3 divide-y divide-white/[0.06] border border-white/[0.07] bg-white/[0.02] rounded-xl text-sm">
         <div class="px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p class="font-semibold text-white ${taskDone ? 'line-through text-slate-500' : ''}">确认客户服务平台的原型方案</p>
-            <p class="text-xs text-slate-400 mt-0.5">客户服务平台 · 负责人：林澈</p>
+            <p class="font-medium text-white ${taskDone ? 'line-through text-zinc-500' : ''}">确认客户服务平台的原型方案</p>
+            <p class="text-xs text-zinc-400 mt-0.5">客户服务平台 · 负责人：林澈</p>
           </div>
           <div class="flex items-center gap-2.5">
-            <span class="text-xs font-semibold ${taskDone ? 'text-emerald-400' : 'text-amber-400'}">${taskDone ? '已完成' : '待确认'}</span>
-            <button type="button" data-goto="tasks" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600 text-xs font-semibold text-slate-200 hover:text-white transition-colors">去处理</button>
+            <span class="text-xs font-medium ${taskDone ? 'text-emerald-400' : 'text-[#E4D5B7]'}">${taskDone ? '已完成' : '待确认'}</span>
+            <button type="button" data-goto="tasks" class="px-3 py-1.5 rounded-lg bg-white/[0.08] hover:bg-white hover:text-zinc-950 text-xs font-medium text-zinc-100 transition-colors">去处理</button>
           </div>
         </div>
         <div class="px-4 py-3.5 flex items-center justify-between gap-3">
           <div>
-            <p class="font-semibold text-white">整理供应链管理需要记录的字段清单</p>
-            <p class="text-xs text-slate-400 mt-0.5">供应链管理工具 · 负责人：张也</p>
+            <p class="font-medium text-white">整理供应链管理需要记录的字段清单</p>
+            <p class="text-xs text-zinc-400 mt-0.5">供应链管理工具 · 负责人：张也</p>
           </div>
-          <span class="text-xs font-medium text-sky-400 shrink-0">进行中</span>
+          <span class="text-xs text-zinc-300 shrink-0">进行中</span>
         </div>
         <div class="px-4 py-3.5 flex items-center justify-between gap-3">
           <div>
-            <p class="font-semibold text-white">梳理团队知识空间资料目录</p>
-            <p class="text-xs text-slate-400 mt-0.5">团队知识空间 · 负责人：余禾</p>
+            <p class="font-medium text-white">梳理团队知识空间资料目录</p>
+            <p class="text-xs text-zinc-400 mt-0.5">团队知识空间 · 负责人：余禾</p>
           </div>
-          <span class="text-xs font-medium text-slate-500 shrink-0">待开始</span>
+          <span class="text-xs text-zinc-500 shrink-0">待开始</span>
         </div>
       </div>`;
     }
 
     if (activeView === 'tasks') {
-      return `${renderSectionHeading('任务协作', '点击下方确认按钮，观察任务状态与「操作记录」视图的同步变化。')}
-      <div class="mt-5 rounded-xl bg-slate-900/85 border border-slate-800/80 p-5 sm:p-6 space-y-4">
+      return `${renderSectionHeading('任务确认', '点击下方确认按钮，观察任务状态与「操作记录」的同步变化。')}
+      <div class="mt-5 rounded-xl bg-white/[0.03] border border-white/[0.07] p-5 sm:p-6 space-y-4">
         <div class="flex items-center justify-between text-xs">
-          <span class="font-semibold ${taskDone ? 'text-emerald-400' : 'text-amber-400'}">${taskDone ? '已完成' : '待确认'}</span>
-          <span class="font-mono text-slate-500">DESIGN-012</span>
+          <span class="font-medium ${taskDone ? 'text-emerald-400' : 'text-[#E4D5B7]'}">${taskDone ? '已完成' : '待确认'}</span>
+          <span class="font-mono text-zinc-500">TASK-012</span>
         </div>
         <div>
-          <h3 class="text-lg font-bold text-white">确认客户服务平台的原型方案</h3>
-          <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">请核对客户列表、服务记录与任务分配三个界面，确认信息结构与关键操作符合日常协作场景。</p>
+          <h3 class="text-base sm:text-lg font-semibold text-white">确认客户服务平台的原型方案</h3>
+          <p class="mt-1.5 text-sm text-zinc-400 leading-relaxed">请核对客户列表、服务记录与任务分配三个界面，确认信息结构与关键操作符合日常协作场景。</p>
         </div>
-        <div class="pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-4">
-          <p class="text-xs sm:text-sm ${taskDone ? 'text-emerald-400 font-medium' : 'text-slate-400'}">
+        <div class="pt-4 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-4">
+          <p class="text-xs sm:text-[13px] ${taskDone ? 'text-emerald-400 font-medium' : 'text-zinc-400'}">
             ${taskDone ? '✓ 方案已确认，操作记录已新增一条同步动态。' : '确认后将更新任务状态，并自动记入操作记录。'}
           </p>
           <div class="flex items-center gap-2.5">
-            ${taskDone ? '<button type="button" data-goto="activity" class="px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 hover:text-sky-400">查看操作记录 →</button>' : ''}
-            <button type="button" id="task-toggle" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${taskDone ? 'bg-slate-800 hover:bg-slate-700 text-slate-200' : 'bg-blue-600 hover:bg-blue-500 text-white'}">
+            ${taskDone ? '<button type="button" data-goto="activity" class="px-3.5 py-2 rounded-lg bg-white/[0.06] border border-white/[0.1] text-xs font-medium text-zinc-200 hover:text-white">查看操作记录 →</button>' : ''}
+            <button type="button" id="task-toggle" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${taskDone ? 'bg-white/[0.08] hover:bg-white/[0.14] text-zinc-200' : 'bg-white hover:bg-zinc-200 text-zinc-950'}">
               ${taskDone ? '重置演示状态' : '确认方案完成 ✓'}
             </button>
           </div>
@@ -132,30 +130,30 @@ function initProjectPage(): void {
     <div class="mt-5 space-y-3">
       ${
         taskDone
-          ? `<article class="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 flex flex-wrap items-center justify-between gap-3">
+          ? `<article class="rounded-xl border border-emerald-500/30 bg-emerald-500/[0.07] p-4 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p class="text-xs font-semibold text-emerald-400">刚刚 · 本次演示更新</p>
-                <h3 class="mt-0.5 text-sm font-bold text-white">林澈确认了原型方案</h3>
-                <p class="mt-0.5 text-xs text-slate-300">客户服务平台 · 状态由「待确认」变更为「已完成」</p>
+                <p class="text-xs font-medium text-emerald-400">刚刚 · 本次演示更新</p>
+                <h3 class="mt-0.5 text-sm font-semibold text-white">林澈确认了原型方案</h3>
+                <p class="mt-0.5 text-xs text-zinc-300">客户服务平台 · 状态由「待确认」变更为「已完成」</p>
               </div>
-              <span class="text-xs font-semibold text-emerald-400">状态已同步</span>
+              <span class="text-xs font-medium text-emerald-400">状态已同步</span>
             </article>`
           : ''
       }
-      <article class="rounded-xl bg-slate-900/85 border border-slate-800/80 p-4">
-        <p class="text-xs font-mono text-slate-500">10:30</p>
-        <h3 class="mt-0.5 text-sm font-semibold text-white">林澈更新了原型说明文档</h3>
-        <p class="mt-1 text-xs text-slate-400">补充客户服务平台关键操作路径说明。</p>
+      <article class="rounded-xl bg-white/[0.03] border border-white/[0.07] p-4">
+        <p class="text-xs font-mono text-zinc-500">10:30</p>
+        <h3 class="mt-0.5 text-sm font-medium text-white">林澈更新了原型说明文档</h3>
+        <p class="mt-1 text-xs text-zinc-400">补充客户服务平台关键操作路径说明。</p>
       </article>
-      <article class="rounded-xl bg-slate-900/85 border border-slate-800/80 p-4">
-        <p class="text-xs font-mono text-slate-500">09:45</p>
-        <h3 class="mt-0.5 text-sm font-semibold text-white">张也创建了字段整理任务</h3>
-        <p class="mt-1 text-xs text-slate-400">供应链管理工具 · 已关联业务负责人。</p>
+      <article class="rounded-xl bg-white/[0.03] border border-white/[0.07] p-4">
+        <p class="text-xs font-mono text-zinc-500">09:45</p>
+        <h3 class="mt-0.5 text-sm font-medium text-white">张也创建了字段整理任务</h3>
+        <p class="mt-1 text-xs text-zinc-400">供应链管理工具 · 已关联业务负责人。</p>
       </article>
-      <article class="rounded-xl bg-slate-900/85 border border-slate-800/80 p-4">
-        <p class="text-xs font-mono text-slate-500">09:00</p>
-        <h3 class="mt-0.5 text-sm font-semibold text-white">余禾建立了团队知识空间目录</h3>
-        <p class="mt-1 text-xs text-slate-400">梳理首批常用制度、产品资料与操作规范分类。</p>
+      <article class="rounded-xl bg-white/[0.03] border border-white/[0.07] p-4">
+        <p class="text-xs font-mono text-zinc-500">09:00</p>
+        <h3 class="mt-0.5 text-sm font-medium text-white">余禾建立了团队知识空间目录</h3>
+        <p class="mt-1 text-xs text-zinc-400">梳理首批常用制度、产品资料与操作规范分类。</p>
       </article>
     </div>`;
   };
@@ -165,68 +163,68 @@ function initProjectPage(): void {
 
     if (activeView === 'overview') {
       const questionTabs = AGENT_PRESET_QUESTIONS.map(
-        (q, idx) => `<button type="button" data-question-index="${idx}" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+        (q, idx) => `<button type="button" data-question-index="${idx}" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
           idx === questionIndex
-            ? 'bg-blue-600 text-white'
-            : 'bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-700 hover:text-white'
+            ? 'bg-white text-zinc-950'
+            : 'bg-white/[0.04] border border-white/[0.08] text-zinc-300 hover:text-white'
         }">${q.tag}</button>`
       ).join('');
 
       return `${renderSectionHeading('问答空间', '切换常见业务问题，体验回答与原文出处的对应关系。')}
       <div class="mt-4 flex flex-wrap items-center gap-2">
-        <span class="text-xs text-slate-400">选择问题：</span>
+        <span class="text-xs text-zinc-400">示例问题：</span>
         ${questionTabs}
       </div>
 
-      <div class="mt-4 rounded-xl bg-slate-900/85 border border-slate-800/80 p-5 space-y-4">
-        <p class="text-sm sm:text-base font-bold text-white">问：${preset.question}</p>
-        <div class="rounded-xl bg-[#050814]/90 border border-slate-800 p-4 sm:p-5 space-y-3">
-          <p class="text-sm text-slate-300">${preset.answerLead}</p>
-          <ol class="space-y-1.5 text-sm text-slate-200 list-decimal pl-5 leading-relaxed">
+      <div class="mt-4 rounded-xl bg-white/[0.03] border border-white/[0.07] p-5 space-y-4">
+        <p class="text-sm sm:text-base font-semibold text-white">问：${preset.question}</p>
+        <div class="rounded-xl bg-[#0B0C10] border border-white/[0.07] p-4 sm:p-5 space-y-3">
+          <p class="text-sm text-zinc-300">${preset.answerLead}</p>
+          <ol class="space-y-1.5 text-sm text-zinc-200 list-decimal pl-5 leading-relaxed">
             ${preset.bullets.map((item) => `<li>${item}</li>`).join('')}
           </ol>
-          <div class="pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3 text-xs">
-            <button type="button" data-goto="sources" class="font-semibold text-sky-400 hover:text-sky-300 text-left">
+          <div class="pt-3 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-3 text-xs">
+            <button type="button" data-goto="sources" class="font-medium text-[#E4D5B7] hover:text-white text-left transition-colors">
               引用出处：《${preset.sourceTitle}》· ${preset.sectionTitle} →
             </button>
-            <span class="text-slate-500">重要决定仍由人核对确认</span>
+            <span class="text-zinc-500">重要决定仍由人核对确认</span>
           </div>
         </div>
       </div>`;
     }
 
     if (activeView === 'sources') {
-      return `${renderSectionHeading('知识来源', '支持从回答引用一键定位到对应制度原文，快速核对版本。')}
-      <div class="mt-5 rounded-xl border border-slate-800/80 bg-slate-900/85 p-5 sm:p-6 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800/80">
-          <h3 class="text-sm font-bold text-white">《${preset.sourceTitle}》 · ${preset.sectionTitle}</h3>
-          <span class="text-xs font-mono text-slate-400">${preset.sourceVersion}</span>
+      return `${renderSectionHeading('引用原文', '支持从回答出处一键定位到对应制度原文，快速核对版本。')}
+      <div class="mt-5 rounded-xl border border-white/[0.07] bg-white/[0.03] p-5 sm:p-6 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.07]">
+          <h3 class="text-sm font-semibold text-white">《${preset.sourceTitle}》 · ${preset.sectionTitle}</h3>
+          <span class="text-xs font-mono text-zinc-400">${preset.sourceVersion}</span>
         </div>
-        <h4 class="font-semibold text-slate-200 text-sm">${preset.docHeading}</h4>
-        <p class="text-sm text-slate-400 leading-relaxed">${preset.docContext}</p>
-        <blockquote class="rounded-lg bg-[#050814]/90 border-l-4 border-sky-400 px-4 py-3 text-sm text-slate-100 font-medium">
+        <h4 class="font-medium text-zinc-200 text-sm">${preset.docHeading}</h4>
+        <p class="text-sm text-zinc-400 leading-relaxed">${preset.docContext}</p>
+        <blockquote class="rounded-lg bg-[#0B0C10] border-l-2 border-[#E4D5B7] px-4 py-3 text-sm text-zinc-100">
           “${preset.quote}”
         </blockquote>
-        <div class="pt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
           <span>文档维护人：${preset.maintainer}</span>
-          <button type="button" data-goto="overview" class="text-sky-400 font-semibold hover:underline">← 返回问答空间</button>
+          <button type="button" data-goto="overview" class="text-[#E4D5B7] font-medium hover:text-white">← 返回问答空间</button>
         </div>
       </div>`;
     }
 
-    return `${renderSectionHeading('权限边界', '企业级知识助手必须遵循既有岗位权限与人工复核规范。')}
+    return `${renderSectionHeading('权限边界', '企业级知识助手遵循既有岗位权限与人工复核规范。')}
     <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4">
-      <article class="rounded-xl bg-slate-900/85 border border-slate-800/80 p-4">
-        <h3 class="text-sm font-bold text-white">按权限范围检索</h3>
-        <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">在服务端校验员工身份，仅检索其有权查阅的文档目录。</p>
+      <article class="rounded-xl bg-white/[0.03] border border-white/[0.07] p-4">
+        <h3 class="text-sm font-semibold text-white">按权限范围检索</h3>
+        <p class="mt-1.5 text-xs text-zinc-400 leading-relaxed">在服务端校验员工身份，仅检索其有权查阅的文档目录。</p>
       </article>
-      <article class="rounded-xl bg-slate-900/85 border border-slate-800/80 p-4">
-        <h3 class="text-sm font-bold text-white">依据不足直接提示</h3>
-        <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">找不到可靠依据或版本存在冲突时坦诚提示，避免编造回复。</p>
+      <article class="rounded-xl bg-white/[0.03] border border-white/[0.07] p-4">
+        <h3 class="text-sm font-semibold text-white">依据不足直接提示</h3>
+        <p class="mt-1.5 text-xs text-zinc-400 leading-relaxed">找不到可靠依据或版本存在冲突时坦诚提示，避免编造回复。</p>
       </article>
-      <article class="rounded-xl bg-slate-900/85 border border-slate-800/80 p-4">
-        <h3 class="text-sm font-bold text-white">重要动作人工确认</h3>
-        <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">对外承诺、报价调整与业务系统写入，保留人工确认开关。</p>
+      <article class="rounded-xl bg-white/[0.03] border border-white/[0.07] p-4">
+        <h3 class="text-sm font-semibold text-white">重要动作人工确认</h3>
+        <p class="mt-1.5 text-xs text-zinc-400 leading-relaxed">对外承诺、报价调整与业务系统写入，保留人工确认开关。</p>
       </article>
     </div>`;
   };
@@ -240,10 +238,10 @@ function initProjectPage(): void {
         .map((key) => {
           const item = WORKFLOW_PRESETS[key];
           const active = workflowPresetKey === key;
-          return `<button type="button" data-wf-preset="${key}" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+          return `<button type="button" data-wf-preset="${key}" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
             active
-              ? 'bg-blue-600 text-white'
-              : 'bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-700 hover:text-white'
+              ? 'bg-white text-zinc-950'
+              : 'bg-white/[0.04] border border-white/[0.08] text-zinc-300 hover:text-white'
           }">${item.label}</button>`;
         })
         .join('');
@@ -257,10 +255,10 @@ function initProjectPage(): void {
       return `${renderSectionHeading(
         '流程画布',
         '切换不同申请金额档位，逐步模拟自动分发与人工审批过程。',
-        `<span class="text-xs font-semibold ${flowStep === 3 ? 'text-amber-400' : 'text-sky-400'}">${flowStatusLabels[flowStep]}</span>`
+        `<span class="text-xs font-medium ${flowStep === 3 ? 'text-emerald-400' : 'text-[#E4D5B7]'}">${flowStatusLabels[flowStep]}</span>`
       )}
       <div class="mt-4 flex flex-wrap items-center gap-2">
-        <span class="text-xs text-slate-400">切换申请金额：</span>
+        <span class="text-xs text-zinc-400">切换申请金额：</span>
         ${presetButtons}
       </div>
 
@@ -271,23 +269,23 @@ function initProjectPage(): void {
             const current = flowStep === node.step;
             return `<div class="rounded-xl border p-4 transition-colors ${
               current
-                ? 'border-sky-400 bg-sky-500/15'
+                ? 'border-[#E4D5B7]/60 bg-white/[0.07]'
                 : done
-                  ? 'border-emerald-500/50 bg-emerald-500/10'
-                  : 'border-slate-800 bg-slate-900/80'
+                  ? 'border-emerald-500/35 bg-emerald-500/[0.07]'
+                  : 'border-white/[0.07] bg-white/[0.02]'
             }">
-              <p class="text-[11px] font-semibold ${current ? 'text-sky-400' : done ? 'text-emerald-400' : 'text-slate-500'}">
+              <p class="text-[11px] font-medium ${current ? 'text-[#E4D5B7]' : done ? 'text-emerald-400' : 'text-zinc-500'}">
                 步骤 0${node.step} · ${done ? '已通过' : current ? '当前节点' : '待流转'}
               </p>
-              <h3 class="mt-1.5 text-sm font-bold text-white">${node.title}</h3>
-              <p class="mt-1 text-xs text-slate-400">${node.detail}</p>
+              <h3 class="mt-1.5 text-sm font-semibold text-white">${node.title}</h3>
+              <p class="mt-1 text-xs text-zinc-400">${node.detail}</p>
             </div>`;
           })
           .join('')}
       </div>
 
-      <div class="mt-5 rounded-xl bg-slate-900/85 border border-slate-800/80 p-4 flex flex-wrap items-center justify-between gap-4">
-        <p class="text-sm text-slate-200">${
+      <div class="mt-5 rounded-xl bg-white/[0.03] border border-white/[0.07] p-4 flex flex-wrap items-center justify-between gap-4">
+        <p class="text-sm text-zinc-200">${
           [
             '点击右侧按钮，开始模拟该笔采购申请的流转判断。',
             '材料信息完整，下一步检查采购金额对应的审批规则。',
@@ -295,7 +293,7 @@ function initProjectPage(): void {
             `已抵达人工审批节点（${preset.approverTitle}），等待负责人作出最终审批。`
           ][flowStep]
         }</p>
-        <button type="button" id="flow-next" class="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold transition-colors shrink-0">
+        <button type="button" id="flow-next" class="px-4 py-2 rounded-lg bg-white hover:bg-zinc-200 text-zinc-950 text-xs sm:text-sm font-semibold transition-colors shrink-0">
           ${['开始模拟 →', '匹配金额规则 →', '送达审批节点 →', '重新演示 ↺'][flowStep]}
         </button>
       </div>`;
@@ -312,17 +310,17 @@ function initProjectPage(): void {
       <div class="mt-4 space-y-2.5">
         ${
           logs.length === 0
-            ? `<div class="rounded-xl bg-slate-900/85 border border-slate-800/80 p-8 text-center">
-                <p class="text-sm font-semibold text-white">暂无模拟记录</p>
-                <p class="mt-1 text-xs text-slate-400">请回到「流程画布」点击开始模拟。</p>
-                <button type="button" data-goto="overview" class="mt-3 px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold">前往流程画布 →</button>
+            ? `<div class="rounded-xl bg-white/[0.03] border border-white/[0.07] p-8 text-center">
+                <p class="text-sm font-medium text-white">暂无模拟记录</p>
+                <p class="mt-1 text-xs text-zinc-400">请回到「流程画布」点击开始模拟。</p>
+                <button type="button" data-goto="overview" class="mt-3 px-4 py-2 rounded-lg bg-white text-zinc-950 text-xs font-semibold">前往流程画布 →</button>
               </div>`
             : logs
                 .map(
-                  (log, idx) => `<article class="rounded-xl bg-slate-900/85 border border-slate-800/80 p-4">
-                    <p class="text-xs font-semibold text-sky-400">步骤 0${idx + 1}</p>
-                    <h3 class="mt-0.5 text-sm font-bold text-white">${log.title}</h3>
-                    <p class="mt-1 text-xs text-slate-400">${log.desc}</p>
+                  (log, idx) => `<article class="rounded-xl bg-white/[0.03] border border-white/[0.07] p-4">
+                    <p class="text-xs font-mono text-[#E4D5B7]">步骤 0${idx + 1}</p>
+                    <h3 class="mt-0.5 text-sm font-semibold text-white">${log.title}</h3>
+                    <p class="mt-1 text-xs text-zinc-400">${log.desc}</p>
                   </article>`
                 )
                 .join('')
@@ -330,19 +328,19 @@ function initProjectPage(): void {
       </div>`;
     }
 
-    return `${renderSectionHeading('规则配置', '示例金额路由规则（实际实施按组织制度配置）。')}
-    <div class="mt-5 divide-y divide-slate-800/80 border border-slate-800/80 bg-slate-900/60 rounded-xl text-sm">
+    return `${renderSectionHeading('路由规则', '示例金额路由规则（实际实施按组织制度配置）。')}
+    <div class="mt-5 divide-y divide-white/[0.06] border border-white/[0.07] bg-white/[0.02] rounded-xl text-sm">
       <div class="px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
-        <span class="text-slate-300">申请金额 ≤ ¥5,000</span>
-        <span class="font-semibold text-white">→ 部门负责人审批</span>
+        <span class="text-zinc-300">申请金额 ≤ ¥5,000</span>
+        <span class="font-medium text-white">→ 部门负责人审批</span>
       </div>
       <div class="px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
-        <span class="text-slate-300">申请金额 ＞ ¥5,000</span>
-        <span class="font-semibold text-white">→ 财务负责人审批</span>
+        <span class="text-zinc-300">申请金额 ＞ ¥5,000</span>
+        <span class="font-medium text-white">→ 财务负责人审批</span>
       </div>
       <div class="px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
-        <span class="text-slate-300">字段或凭证缺失</span>
-        <span class="font-semibold text-amber-400">→ 自动退回申请人补充</span>
+        <span class="text-zinc-300">字段或凭证缺失</span>
+        <span class="font-medium text-[#E4D5B7]">→ 自动退回申请人补充</span>
       </div>
     </div>`;
   };
@@ -361,7 +359,6 @@ function initProjectPage(): void {
     viewContainer.classList.remove('panel-morph-enter');
     void viewContainer.offsetWidth;
     viewContainer.classList.add('panel-morph-enter');
-    enhanceInteractiveButtons(viewContainer);
 
     viewContainer.querySelectorAll<HTMLElement>('[data-goto]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -372,7 +369,7 @@ function initProjectPage(): void {
 
     viewContainer.querySelector('#task-toggle')?.addEventListener('click', () => {
       taskDone = !taskDone;
-      showToast(taskDone ? '方案已确认，操作记录已实时同步' : '已重置为待确认演示状态');
+      showToast(taskDone ? '方案已确认，操作记录已同步更新' : '已重置为待确认演示状态');
       renderDemoBody();
       (viewContainer.querySelector('#task-toggle') as HTMLElement | null)?.focus({ preventScroll: true });
     });
@@ -412,8 +409,8 @@ function initProjectPage(): void {
       btn.setAttribute('aria-selected', String(selected));
       btn.tabIndex = selected ? 0 : -1;
       btn.className = selected
-        ? 'flex items-center justify-center lg:justify-start px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors bg-blue-600 text-white shadow-md shadow-blue-600/25'
-        : 'flex items-center justify-center lg:justify-start px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800/80 hover:text-white';
+        ? 'flex items-center justify-center lg:justify-start px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-colors bg-white text-zinc-950'
+        : 'flex items-center justify-center lg:justify-start px-3.5 py-2.5 rounded-lg text-xs sm:text-sm transition-colors text-zinc-400 hover:bg-white/[0.06] hover:text-white';
     });
     renderDemoBody();
     if (focusPanel) {
@@ -427,9 +424,7 @@ function initProjectPage(): void {
     const nextSpec = CONCEPTS[spec.nextId];
     activeView = spec.tabs[0].id;
 
-    // 联动 3D 粒子场形态
-    const formIdx = conceptId === 'operations' ? 0 : conceptId === 'agent' ? 1 : 2;
-    setParticleForm(formIdx);
+    setParticleForm(conceptId === 'operations' ? 0 : conceptId === 'agent' ? 1 : 2);
 
     document.title = `${spec.name} · ${spec.subtitle} — 栗子软件科技`;
     if (syncUrl) {
@@ -441,12 +436,12 @@ function initProjectPage(): void {
     switcherButtons.forEach((btn) => {
       const isCurrent = btn.dataset.conceptSwitch === conceptId;
       btn.className = isCurrent
-        ? 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors bg-blue-600 text-white shadow-lg shadow-blue-600/30'
-        : 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors bg-slate-900/80 border border-slate-800 text-slate-300 hover:border-slate-600 hover:text-white';
+        ? 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-colors bg-white text-zinc-950'
+        : 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-colors bg-white/[0.04] border border-white/[0.08] text-zinc-400 hover:text-white';
     });
 
     setText('project-category', spec.categoryTag);
-    scrambleText(document.getElementById('project-title'), `${spec.name} · ${spec.subtitle}`, 280);
+    setText('project-title', `${spec.name} · ${spec.subtitle}`);
     setText('project-description', spec.shortSummary);
     setText('demo-brand-icon', spec.name[0] ?? 'L');
     setText('demo-brand-name', spec.name);
@@ -458,14 +453,16 @@ function initProjectPage(): void {
     if (stepsEl) {
       stepsEl.innerHTML = spec.approachSteps
         .map(
-          (step, idx) => `<div class="holo-card holo-surface rounded-2xl p-6">
-            <span class="text-xs font-mono font-bold text-sky-400">STEP 0${idx + 1}</span>
-            <h3 class="mt-2 text-lg font-bold text-white">${step.title}</h3>
-            <p class="mt-2 text-sm text-slate-400 leading-relaxed">${step.detail}</p>
+          (step, idx) => `<div class="studio-card reveal-target rounded-2xl p-6">
+            <div class="relative z-10">
+              <span class="text-xs font-mono text-[#E4D5B7]">0${idx + 1}</span>
+              <h3 class="mt-2.5 text-base font-semibold text-white">${step.title}</h3>
+              <p class="mt-2 text-sm text-zinc-400 leading-[1.75]">${step.detail}</p>
+            </div>
           </div>`
         )
         .join('');
-      enhanceCardsAndTilt(stepsEl);
+      enhanceSpotlightCards(stepsEl);
       initScrollReveals();
     }
 
@@ -473,13 +470,13 @@ function initProjectPage(): void {
     if (scopeListEl) {
       scopeListEl.innerHTML = spec.scopes
         .map(
-          (row) => `<div class="flex items-start justify-between gap-4 py-3.5 border-b border-slate-800/80">
+          (row) => `<div class="flex items-start justify-between gap-4 py-3.5 border-b border-white/[0.07]">
             <div>
-              <h3 class="text-sm font-semibold text-white">${row.title}</h3>
-              <p class="text-xs text-slate-400 mt-0.5">${row.detail}</p>
+              <h3 class="text-sm font-medium text-white">${row.title}</h3>
+              <p class="text-xs text-zinc-400 mt-0.5">${row.detail}</p>
             </div>
-            <span class="text-xs font-semibold shrink-0 ${row.includedInDemo ? 'text-emerald-400' : 'text-sky-400'}">
-              ${row.includedInDemo ? '原型可体验' : '项目落地开发'}
+            <span class="text-xs font-medium shrink-0 ${row.includedInDemo ? 'text-emerald-400' : 'text-[#E4D5B7]'}">
+              ${row.includedInDemo ? '原型可体验' : '正式交付开发'}
             </span>
           </div>`
         )
@@ -494,7 +491,7 @@ function initProjectPage(): void {
     const nextLink = document.getElementById('next-project-link') as HTMLAnchorElement | null;
     if (nextLink) {
       nextLink.href = `project.html?project=${nextSpec.id}`;
-      nextLink.textContent = `体验：${nextSpec.name} · ${nextSpec.subtitle} →`;
+      nextLink.textContent = `试用：${nextSpec.name} · ${nextSpec.subtitle} →`;
     }
 
     tabsContainer.innerHTML = spec.tabs

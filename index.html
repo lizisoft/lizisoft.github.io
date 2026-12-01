@@ -3,241 +3,248 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#03050c" />
+    <meta name="theme-color" content="#09090b" />
     <meta
       name="description"
-      content="栗子软件科技（定兴县栗子软件科技店）专注企业软件开发、AI Agent 搭建、工作流自动化与企业官网建设，让企业日常流程更清晰高效。"
+      content="栗子软件科技是一家以产品思维驱动的全栈软件与 AI 开发工作室。创始人兼具产品经理与全栈工程师双背景，提供产品梳理与原型规划、Web 官网、小程序、业务后台及 AI Agent 端到端落地服务。"
     />
-    <title>栗子软件科技｜企业软件开发 · AI Agent 搭建 · 工作流自动化 · 官网建设</title>
+    <title>栗子软件科技｜产品思维驱动的全栈软件与 AI 开发工作室</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <script type="module" src="./src/pages/home.ts"></script>
   </head>
-  <body class="bg-[#03050c] text-slate-100 antialiased">
+  <body class="bg-[#09090B] text-zinc-100 antialiased">
     <!-- SITE_HEADER -->
 
     <main id="main">
-      <!-- Hero 首屏：Lusion 3D 粒子变形舞台 + Framer 3D Coverflow 激光流光轮播 -->
-      <section id="home-hero-section" aria-labelledby="home-hero-title" class="relative overflow-hidden">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 lg:pt-18 lg:pb-22">
+      <!-- 首屏：产品思维 + 5 项核心业务展台 -->
+      <section aria-labelledby="home-hero-title" class="relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-20 lg:pb-24">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div class="lg:col-span-5">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-sky-400/30 text-sky-300 text-xs font-semibold backdrop-blur-md">
-                <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-ping"></span>
-                <span>栗子软件科技 · 软件设计与智能化工程</span>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.1] text-xs font-medium text-zinc-300">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#E4D5B7]"></span>
+                <span>产品经理 × 全栈工程师驱动的工作室</span>
               </div>
 
-              <h1 id="home-hero-title" class="mt-5 text-[28px] sm:text-4xl lg:text-[36px] font-bold tracking-tight text-white leading-[1.24]">
-                企业软件与 AI 自动化，<br />
-                <span class="bg-gradient-to-r from-sky-300 via-blue-400 to-indigo-300 bg-clip-text text-transparent">让业务运转更清晰高效。</span>
+              <h1 id="home-hero-title" class="mt-6 text-[30px] sm:text-[36px] lg:text-[36px] font-semibold tracking-[-0.025em] text-white leading-[1.24]">
+                把模糊想法，<br />
+                做成能跑通业务的好产品
               </h1>
 
-              <p class="mt-5 text-base sm:text-lg text-slate-300/90 leading-relaxed">
-                聚焦企业管理软件定制、AI 知识助手、工作流自动化与品牌官网建设。从每天实际遇到的繁琐环节切入，打造团队顺手好用的工具。
+              <p class="mt-5 text-[15px] sm:text-base text-zinc-400 leading-[1.75]">
+                栗子软件科技是一家以产品思维驱动的全栈软件与 AI 开发工作室，专注服务初创团队、成长型企业及独立品牌。从需求梳理、MVP 规划到研发上线，产品与技术合二为一。
               </p>
 
-              <div class="mt-8 flex flex-wrap items-center gap-3.5">
+              <div class="mt-8 flex flex-wrap items-center gap-3">
                 <a
                   href="about.html#contact"
-                  class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 text-white text-sm font-semibold transition-all"
+                  class="btn-fx btn-primary inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold"
                 >
                   <span>预约需求沟通</span>
                   <span aria-hidden="true">→</span>
                 </a>
                 <a
                   href="capabilities.html"
-                  class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900/80 hover:bg-slate-800/90 text-slate-200 border border-slate-700/80 text-sm font-semibold backdrop-blur-md transition-all"
+                  class="btn-fx btn-secondary inline-flex items-center justify-center px-6 py-3 rounded-xl text-sm font-medium"
                 >
-                  <span>了解核心服务</span>
+                  <span>查看核心业务</span>
                 </a>
               </div>
 
-              <!-- 实时 3D 粒子场形态状态指示 -->
-              <div class="mt-8 pt-5 border-t border-slate-800/80 flex items-center gap-3 text-xs text-slate-400">
-                <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 font-mono text-[10px] text-sky-400">3D FIELD</span>
-                <span id="particle-form-status" class="font-mono text-slate-300">粒子拓扑：01 // 三维架构矩阵</span>
-              </div>
-            </div>
-
-            <!-- 右侧：1px 旋转激光流光边框 + 3D Coverflow 景深轮播画廊 -->
-            <div class="lg:col-span-7">
-              <div class="laser-border rounded-2xl p-[1px] shadow-[0_30px_90px_-15px_rgba(37,99,235,0.35)]">
-                <div
-                  id="hero-carousel"
-                  aria-roledescription="carousel"
-                  aria-label="四大核心业务展示轮播"
-                  class="laser-border-inner rounded-[15px] overflow-hidden select-none"
-                >
-                  <!-- 3D Coverflow 视口 -->
-                  <div id="hero-carousel-viewport" class="coverflow-viewport relative aspect-video bg-[#070B18] overflow-hidden"></div>
-
-                  <!-- 当前帧文字说明条 -->
-                  <div id="hero-carousel-caption" aria-live="polite" class="px-5 py-4 sm:px-6 sm:py-5 bg-[#080C1A]/95 border-t border-slate-800/80"></div>
-
-                  <!-- 底部 4 项读秒激光进度条与指示器切换栏 -->
-                  <div
-                    id="hero-carousel-tabs"
-                    role="tablist"
-                    aria-label="切换核心业务轮播项"
-                    class="grid grid-cols-4 bg-[#050813] border-t border-slate-800/80 divide-x divide-slate-800/80"
-                  ></div>
+              <div class="mt-9 pt-6 border-t border-white/[0.08] grid grid-cols-3 gap-4 text-xs">
+                <div>
+                  <p class="font-medium text-zinc-200">需求即评估</p>
+                  <p class="mt-0.5 text-zinc-500">产品研发合一</p>
+                </div>
+                <div>
+                  <p class="font-medium text-zinc-200">先做减法</p>
+                  <p class="mt-0.5 text-zinc-500">拒绝功能堆砌</p>
+                </div>
+                <div>
+                  <p class="font-medium text-zinc-200">预算可控</p>
+                  <p class="mt-0.5 text-zinc-500">AI 工作流提效</p>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
 
-        <!-- Framer 风格无限流光能力跑马灯 (Infinite Capability Marquee) -->
-        <div aria-label="核心交付能力流" class="border-y border-slate-800/80 bg-[#050814]/85 backdrop-blur-md py-3.5 overflow-hidden">
-          <div class="marquee-track items-center gap-8 text-xs sm:text-sm font-medium text-slate-300">
-            <span class="inline-flex items-center gap-2.5 px-3"><i class="w-1.5 h-1.5 rounded-full bg-sky-400"></i>企业订单与项目协同后台</span>
-            <span class="inline-flex items-center gap-2.5 px-3"><i class="w-1.5 h-1.5 rounded-full bg-indigo-400"></i>RAG 知识库问答 AI Agent</span>
-            <span class="inline-flex items-center gap-2.5 px-3"><i class="w-1.5 h-1.5 rounded-full bg-emerald-400"></i>多条件采购审批自动化流转</span>
-            <span class="inline-flex items-center gap-2.5 px-3"><i class="w-1.5 h-1.5 rounded-full bg-blue-400"></i>高转化响应式品牌官网</span>
-            <span class="inline-flex items-center gap-2.5 px-3"><i class="w-1.5 h-1.5 rounded-full bg-purple-400"></i>现有 Excel 与企业微信渐进打通</span>
-            <span class="inline-flex items-center gap-2.5 px-3"><i class="w-1.5 h-1.5 rounded-full bg-sky-400"></i>真实业务样本联合验收交接</span>
-            <!-- 无缝循环镜像副本 -->
-            <span aria-hidden="true" class="inline-flex items-center gap-2.5 px-3"><i class="w-1.5 h-1.5 rounded-full bg-sky-400"></i>企业订单与项目协同后台</span>
-            <span aria-hidden="true" class="inline-flex items-center gap-2.5 px-3"><i class="w-1.5 h-1.5 rounded-full bg-indigo-400"></i>RAG 知识库问答 AI Agent</span>
-            <span aria-hidden="true" class="inline-flex items-center gap-2.5 px-3"><i class="w-1.5 h-1.5 rounded-full bg-emerald-400"></i>多条件采购审批自动化流转</span>
-            <span aria-hidden="true" class="inline-flex items-center gap-2.5 px-3"><i class="w-1.5 h-1.5 rounded-full bg-blue-400"></i>高转化响应式品牌官网</span>
-            <span aria-hidden="true" class="inline-flex items-center gap-2.5 px-3"><i class="w-1.5 h-1.5 rounded-full bg-purple-400"></i>现有 Excel 与企业微信渐进打通</span>
-            <span aria-hidden="true" class="inline-flex items-center gap-2.5 px-3"><i class="w-1.5 h-1.5 rounded-full bg-sky-400"></i>真实业务样本联合验收交接</span>
+            <!-- 右侧：建筑感高光边框 + 5 项业务无缝暗黑视觉展台 -->
+            <div class="lg:col-span-7">
+              <div
+                id="hero-carousel"
+                aria-roledescription="carousel"
+                aria-label="五大核心业务展示"
+                class="specular-frame rounded-2xl overflow-hidden select-none"
+              >
+                <div id="hero-carousel-viewport" class="relative aspect-video bg-[#0B0C10] overflow-hidden"></div>
+                <div id="hero-carousel-caption" aria-live="polite" class="px-5 py-4 sm:px-6 sm:py-5 bg-[#0F1014] border-t border-white/[0.07]"></div>
+                <div
+                  id="hero-carousel-tabs"
+                  role="tablist"
+                  aria-label="切换核心业务"
+                  class="grid grid-cols-5 bg-[#0B0C10] border-t border-white/[0.07] divide-x divide-white/[0.06]"
+                ></div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- 核心服务：全息 3D 棱镜折射卡片网格 -->
-      <section aria-labelledby="home-services-heading" class="py-16 lg:py-24">
+      <!-- 核心业务范围：2 + 3 不对称 Bento 网格 -->
+      <section aria-labelledby="home-services-heading" class="py-16 lg:py-24 border-t border-white/[0.07]">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="max-w-2xl mx-auto text-center">
-            <p class="text-xs font-mono uppercase tracking-widest text-sky-400">CORE CAPABILITIES // 01 — 04</p>
-            <h2 id="home-services-heading" class="mt-2.5 text-2xl sm:text-3xl font-bold tracking-tight text-white">
-              围绕企业真实业务场景的四项服务
-            </h2>
-            <p class="mt-3 text-sm sm:text-base text-slate-400">
-              无需推翻原有工具，按实际需要组合或从单一痛点环节切入。
-            </p>
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div class="max-w-2xl">
+              <p class="text-xs font-medium tracking-widest uppercase text-[#E4D5B7]">核心业务范围</p>
+              <h2 id="home-services-heading" class="mt-2.5 text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+                从 0 到 1 梳理产品，到全栈与 AI 研发落地
+              </h2>
+            </div>
+            <a href="capabilities.html" class="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-300 hover:text-white transition-colors shrink-0">
+              <span>查看五项服务详情</span>
+              <span aria-hidden="true">→</span>
+            </a>
           </div>
 
-          <div id="home-services-grid" class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+          <div id="home-services-grid" class="mt-10 grid grid-cols-1 md:grid-cols-6 gap-5"></div>
         </div>
       </section>
 
-      <!-- 典型业务场景：自动读秒轮播 + 全息双栏画布 -->
-      <section aria-labelledby="home-scenarios-heading" class="py-16 lg:py-24 border-y border-slate-800/70 bg-[#050814]/60">
+      <!-- 为什么选择我们：传统外包 vs 栗子软件科技 -->
+      <section aria-labelledby="home-why-heading" class="py-16 lg:py-24 border-t border-white/[0.07] bg-[#0C0D11]">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="max-w-2xl mx-auto text-center">
-            <p class="text-xs font-mono uppercase tracking-widest text-sky-400">INTERACTIVE SCENARIOS</p>
-            <h2 id="home-scenarios-heading" class="mt-2.5 text-2xl sm:text-3xl font-bold tracking-tight text-white">
-              把重复沟通与手工对齐，交给清晰的软件流程
-            </h2>
-            <p class="mt-3 text-sm sm:text-base text-slate-400">
-              自动轮播或点击切换常见业务场景，了解解决思路并直接体验在线原型。
-            </p>
-          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div class="lg:col-span-5">
+              <p class="text-xs font-medium tracking-widest uppercase text-[#E4D5B7]">为什么选择我们</p>
+              <h2 id="home-why-heading" class="mt-2.5 text-2xl sm:text-3xl font-semibold tracking-tight text-white leading-snug">
+                产品设计与全栈开发合二为一，不再被层层传话拖垮
+              </h2>
+              <p class="mt-4 text-sm sm:text-[15px] text-zinc-400 leading-[1.8]">
+                传统外包往往存在“产品不懂技术画大饼、开发不懂业务盲目写代码”的割裂。在栗子软件科技，需求评审即技术评估，拒绝冗余功能堆砌，结合现代化 AI 研发工作流，帮您用更可控的预算，做出真正好用、能跑通业务的软件产品。
+              </p>
+              <div class="mt-7">
+                <a href="about.html" class="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-200 hover:text-white transition-colors">
+                  <span>进一步了解工作室背景</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
 
-          <div class="mt-10 flex flex-wrap items-center justify-center gap-2.5" role="tablist" aria-label="典型业务场景">
-            <button
-              type="button"
-              id="scene-tab-operations"
-              role="tab"
-              aria-selected="true"
-              aria-controls="home-scenario-panel"
-              data-scene-tab="operations"
-              class="relative overflow-hidden px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-blue-600 text-white"
-            >
-              <span>运营与订单协同</span>
-              <span aria-hidden="true" class="absolute inset-x-0 bottom-0 h-[3px] bg-white/25">
-                <span data-scene-progress="operations" class="block h-full bg-sky-300 origin-left" style="transform: scaleX(0)"></span>
-              </span>
-            </button>
-            <button
-              type="button"
-              id="scene-tab-agent"
-              role="tab"
-              aria-selected="false"
-              aria-controls="home-scenario-panel"
-              tabindex="-1"
-              data-scene-tab="agent"
-              class="relative overflow-hidden px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-slate-900/90 text-slate-300 hover:text-white border border-slate-700/80"
-            >
-              <span>企业知识问答 AI</span>
-              <span aria-hidden="true" class="absolute inset-x-0 bottom-0 h-[3px] bg-transparent">
-                <span data-scene-progress="agent" class="block h-full bg-sky-300 origin-left" style="transform: scaleX(0)"></span>
-              </span>
-            </button>
-            <button
-              type="button"
-              id="scene-tab-workflow"
-              role="tab"
-              aria-selected="false"
-              aria-controls="home-scenario-panel"
-              tabindex="-1"
-              data-scene-tab="workflow"
-              class="relative overflow-hidden px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-slate-900/90 text-slate-300 hover:text-white border border-slate-700/80"
-            >
-              <span>自动化审批流转</span>
-              <span aria-hidden="true" class="absolute inset-x-0 bottom-0 h-[3px] bg-transparent">
-                <span data-scene-progress="workflow" class="block h-full bg-sky-300 origin-left" style="transform: scaleX(0)"></span>
-              </span>
-            </button>
+            <div id="why-compare-list" class="lg:col-span-7 space-y-4"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 典型方案原型预览 -->
+      <section aria-labelledby="home-scenarios-heading" class="py-16 lg:py-24 border-t border-white/[0.07]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div class="max-w-2xl">
+              <p class="text-xs font-medium tracking-widest uppercase text-[#E4D5B7]">交互方案原型</p>
+              <h2 id="home-scenarios-heading" class="mt-2.5 text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+                沟通之前，先点开看清实际的产品结构
+              </h2>
+              <p class="mt-2.5 text-sm sm:text-[15px] text-zinc-400">
+                整理了业务后台、企业知识库 Agent 与审批流三套可操作原型，方便直接评估是否贴合您的场景。
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="典型方案原型">
+              <button
+                type="button"
+                id="scene-tab-operations"
+                role="tab"
+                aria-selected="true"
+                aria-controls="home-scenario-panel"
+                data-scene-tab="operations"
+                class="relative overflow-hidden px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors bg-white text-zinc-950"
+              >
+                <span>业务后台与协同</span>
+                <span aria-hidden="true" class="absolute inset-x-0 bottom-0 h-[2px] bg-black/10">
+                  <span data-scene-progress="operations" class="block h-full bg-zinc-950 origin-left" style="transform: scaleX(0)"></span>
+                </span>
+              </button>
+              <button
+                type="button"
+                id="scene-tab-agent"
+                role="tab"
+                aria-selected="false"
+                aria-controls="home-scenario-panel"
+                tabindex="-1"
+                data-scene-tab="agent"
+                class="relative overflow-hidden px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors bg-white/[0.04] text-zinc-400 hover:text-white border border-white/[0.08]"
+              >
+                <span>企业知识库 Agent</span>
+                <span aria-hidden="true" class="absolute inset-x-0 bottom-0 h-[2px] bg-transparent">
+                  <span data-scene-progress="agent" class="block h-full bg-zinc-950 origin-left" style="transform: scaleX(0)"></span>
+                </span>
+              </button>
+              <button
+                type="button"
+                id="scene-tab-workflow"
+                role="tab"
+                aria-selected="false"
+                aria-controls="home-scenario-panel"
+                tabindex="-1"
+                data-scene-tab="workflow"
+                class="relative overflow-hidden px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors bg-white/[0.04] text-zinc-400 hover:text-white border border-white/[0.08]"
+              >
+                <span>自动化审批工作流</span>
+                <span aria-hidden="true" class="absolute inset-x-0 bottom-0 h-[2px] bg-transparent">
+                  <span data-scene-progress="workflow" class="block h-full bg-zinc-950 origin-left" style="transform: scaleX(0)"></span>
+                </span>
+              </button>
+            </div>
           </div>
 
           <div
             id="home-scenario-panel"
             role="tabpanel"
             aria-labelledby="scene-tab-operations"
-            class="holo-surface mt-8 rounded-2xl p-6 sm:p-10 lg:p-12"
+            class="specular-frame mt-8 rounded-2xl p-6 sm:p-10"
           ></div>
         </div>
       </section>
 
-      <!-- 合作流程：全息四步卡片 -->
-      <section aria-labelledby="home-process-heading" class="py-16 lg:py-24">
+      <!-- 合作流程 -->
+      <section aria-labelledby="home-process-heading" class="py-16 lg:py-24 border-t border-white/[0.07] bg-[#0C0D11]">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="max-w-2xl mx-auto text-center">
-            <p class="text-xs font-mono uppercase tracking-widest text-sky-400">DELIVERY PIPELINE</p>
-            <h2 id="home-process-heading" class="mt-2.5 text-2xl sm:text-3xl font-bold tracking-tight text-white">
-              从沟通现状到验收交付，每一步清晰可控
+          <div class="max-w-2xl">
+            <p class="text-xs font-medium tracking-widest uppercase text-[#E4D5B7]">合作方式</p>
+            <h2 id="home-process-heading" class="mt-2.5 text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+              从想法梳理到上线验收，每一步说清楚再推进
             </h2>
-            <p class="mt-3 text-sm sm:text-base text-slate-400">
-              先确认要解决什么问题，再决定最轻量的实施路径。
-            </p>
           </div>
 
-          <ol id="home-process-list" class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></ol>
+          <ol id="home-process-list" class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></ol>
         </div>
       </section>
 
-      <!-- 底部流光行动召唤横幅 -->
-      <section aria-labelledby="home-cta-heading" class="py-16 lg:py-20">
+      <!-- 底部简洁行动召唤 -->
+      <section aria-labelledby="home-cta-heading" class="py-16 lg:py-24 border-t border-white/[0.07]">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="laser-border rounded-3xl p-[1px]">
-            <div class="laser-border-inner rounded-[23px] px-6 py-12 sm:p-14 text-center">
-              <p class="text-xs font-mono uppercase tracking-widest text-sky-400">START A CONVERSATION</p>
-              <h2 id="home-cta-heading" class="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-white">
-                有业务流程想优化，或准备搭建新工具？
-              </h2>
-              <p class="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mx-auto">
-                不必先写复杂的需求说明书，带着日常在用的表格或讲述具体工作环节，即可与我们直接沟通可行方案。
-              </p>
-              <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
-                <a
-                  href="about.html#contact"
-                  class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 text-white text-sm font-semibold transition-all"
-                >
-                  <span>立即联系咨询</span>
-                  <span aria-hidden="true">→</span>
-                </a>
-                <button
-                  type="button"
-                  data-copy="19932599869"
-                  data-copy-label="微信 / 电话：199 3259 9869"
-                  class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-100 text-sm font-semibold tabular-nums transition-all"
-                >
-                  微信 / 电话：199 3259 9869
-                </button>
-              </div>
+          <div class="specular-frame rounded-3xl px-6 py-12 sm:p-14 text-center">
+            <p class="text-xs font-medium tracking-widest uppercase text-[#E4D5B7]">开始沟通</p>
+            <h2 id="home-cta-heading" class="mt-3 text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+              有新产品要从 0 起步，或想把业务流程理顺？
+            </h2>
+            <p class="mt-4 text-sm sm:text-[15px] text-zinc-400 leading-relaxed max-w-2xl mx-auto">
+              不需要先写好几十页的需求文档。直接带着您目前的想法、草图或日常在用的表格来聊，我们先帮您把 MVP 范围和实现成本评估清楚。
+            </p>
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+              <a
+                href="about.html#contact"
+                class="btn-fx btn-primary inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold"
+              >
+                <span>预约需求沟通</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <button
+                type="button"
+                data-copy="19932599869"
+                data-copy-label="微信 / 电话：199 3259 9869"
+                class="btn-fx btn-secondary inline-flex items-center justify-center px-6 py-3 rounded-xl text-sm font-medium tabular-nums"
+              >
+                微信 / 电话：199 3259 9869
+              </button>
             </div>
           </div>
         </div>

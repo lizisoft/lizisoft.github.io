@@ -1,6 +1,7 @@
 import '../styles/main.css';
-import { copyToClipboard, initShell, showToast } from '../components/shell';
+import { copyToClipboard, enhanceSpotlightCards, initScrollReveals, initShell, showToast } from '../components/shell';
 import { ABOUT_PRINCIPLES, CONSULT_SERVICE_OPTIONS, type ConsultServiceKey } from '../data/about';
+import { CORE_SERVICES } from '../data/services';
 import { SITE } from '../data/site';
 
 function renderPrinciples(): void {
@@ -8,11 +9,28 @@ function renderPrinciples(): void {
   if (!grid) return;
 
   grid.innerHTML = ABOUT_PRINCIPLES.map(
-    (item, idx) => `<div class="holo-card holo-surface rounded-2xl p-6">
-      <span class="text-xs font-mono font-bold text-sky-400">PRINCIPLE 0${idx + 1}</span>
-      <h3 class="mt-2.5 text-lg font-bold text-white">${item.title}</h3>
-      <p class="mt-2 text-sm text-slate-400 leading-relaxed">${item.description}</p>
+    (item, idx) => `<div class="studio-card reveal-target rounded-2xl p-6">
+      <div class="relative z-10">
+        <span class="text-xs font-mono text-[#E4D5B7]">0${idx + 1}</span>
+        <h3 class="mt-2.5 text-base font-semibold text-white">${item.title}</h3>
+        <p class="mt-2 text-sm text-zinc-400 leading-[1.75]">${item.description}</p>
+      </div>
     </div>`
+  ).join('');
+}
+
+function renderScopeSummary(): void {
+  const grid = document.getElementById('about-scope-summary');
+  if (!grid) return;
+
+  grid.innerHTML = CORE_SERVICES.map(
+    (service) => `<a href="capabilities.html#${service.id}" class="studio-card reveal-target rounded-xl p-4 block group">
+      <div class="relative z-10">
+        <span class="text-[11px] font-mono text-[#E4D5B7]">${service.number}</span>
+        <h3 class="mt-2 text-sm font-semibold text-white group-hover:text-[#E4D5B7] transition-colors">${service.title}</h3>
+        <p class="mt-1.5 text-xs text-zinc-400 leading-relaxed">${service.subtitle}</p>
+      </div>
+    </a>`
   ).join('');
 }
 
@@ -25,7 +43,6 @@ function initConsultSection(): void {
   const statusEl = document.getElementById('consult-status');
   const contactCopyStatus = document.getElementById('contact-copy-status');
 
-  // 确认弹窗相关元素
   const modal = document.getElementById('consult-modal');
   const modalCloseBtn = document.getElementById('consult-modal-close') as HTMLButtonElement | null;
   const modalPreview = document.getElementById('consult-modal-preview') as HTMLTextAreaElement | null;
@@ -53,19 +70,19 @@ function initConsultSection(): void {
   const buildConsultSummary = (): { summary: string; serviceLabel: string } | null => {
     const message = messageInput.value.trim();
     if (!message) {
-      messageInput.setCustomValidity('请简单填写您想解决的问题或需求。');
+      messageInput.setCustomValidity('请简单填写您想做的产品或要解决的问题。');
       messageInput.reportValidity();
       return null;
     }
 
     const name = nameInput.value.trim() || '未填写';
     const serviceKey = (serviceSelect.value as ConsultServiceKey) || 'undecided';
-    const serviceLabel = labelByKey[serviceKey] ?? '尚未确定，先沟通需求';
+    const serviceLabel = labelByKey[serviceKey] ?? '还没想好具体形态，先聊聊需求';
 
     const summary = [
       `咨询对象：${SITE.brandName}`,
-      `称呼 / 公司：${name}`,
-      `咨询方向：${serviceLabel}`,
+      `称呼 / 团队：${name}`,
+      `需求方向：${serviceLabel}`,
       '',
       '需求描述：',
       message
@@ -103,13 +120,13 @@ function initConsultSection(): void {
     if (modal && modalPreview) {
       if (modalFeedback) {
         modalFeedback.textContent = copied
-          ? `✓ 咨询单已自动复制到剪贴板，可前往微信添加 ${SITE.phoneDisplay} 直接粘贴。`
-          : `您可以点击上方「复制咨询单内容」或通过邮件发送。`;
+          ? `✓ 需求单已自动复制到剪贴板，可前往微信添加 ${SITE.phoneDisplay} 直接粘贴。`
+          : `您可以点击上方「复制需求单内容」或通过邮件发送。`;
       }
     } else if (statusEl) {
       statusEl.className = 'text-xs text-emerald-400 font-medium min-h-[1rem]';
       statusEl.textContent = copied
-        ? `✓ 咨询内容已复制！请添加微信 ${SITE.phoneDisplay} 直接粘贴发送。`
+        ? `✓ 需求单已复制！请添加微信 ${SITE.phoneDisplay} 直接粘贴发送。`
         : `请手动复制需求说明，并添加微信 ${SITE.phoneDisplay}。`;
     }
   };
@@ -135,7 +152,7 @@ function initConsultSection(): void {
 
   modalPreview?.addEventListener('input', () => {
     const serviceKey = (serviceSelect.value as ConsultServiceKey) || 'undecided';
-    const serviceLabel = labelByKey[serviceKey] ?? '业务咨询';
+    const serviceLabel = labelByKey[serviceKey] ?? '需求咨询';
     syncModalMailto(modalPreview.value, serviceLabel);
   });
 
@@ -144,7 +161,7 @@ function initConsultSection(): void {
     const copied = await copyToClipboard(modalPreview.value);
     if (modalFeedback) {
       modalFeedback.textContent = copied
-        ? `✓ 已复制最新咨询单内容！请前往微信（${SITE.phoneDisplay}）粘贴发送。`
+        ? `✓ 已复制最新需求单内容！请前往微信（${SITE.phoneDisplay}）粘贴发送。`
         : '请全选上方文本框按 Ctrl+C 复制。';
     }
   });
@@ -161,9 +178,7 @@ function initConsultSection(): void {
   modalCloseBtn?.addEventListener('click', closeConfirmModal);
 
   modal?.addEventListener('click', (event) => {
-    if (event.target === modal) {
-      closeConfirmModal();
-    }
+    if (event.target === modal) closeConfirmModal();
   });
 
   document.addEventListener('keydown', (event) => {
@@ -188,5 +203,8 @@ function initConsultSection(): void {
 }
 
 renderPrinciples();
+renderScopeSummary();
 initShell(3);
+enhanceSpotlightCards();
+initScrollReveals();
 initConsultSection();
