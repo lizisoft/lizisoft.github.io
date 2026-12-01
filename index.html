@@ -24,38 +24,35 @@
           </div>
         </div>
 
-        <h1 id="hero-tagline" class="mt-4 text-center text-[17px] sm:text-[21px] font-normal tracking-wide text-neutral-300">
+        <h1 id="hero-tagline" class="mt-4 text-center text-[18px] sm:text-[22px] font-normal tracking-wide text-neutral-200">
           产品思维驱动的全栈软件与 AI 开发工作室
         </h1>
 
-        <!-- 居中交互式需求输入框（输入想法直接带入咨询页） -->
-        <form id="hero-brief-form" class="mt-9 w-full max-w-[640px]">
-          <div class="prompt-bar rounded-[22px] px-5 pt-4 pb-3.5 flex flex-col justify-between min-h-[116px]">
-            <label for="hero-brief-input" class="sr-only">输入你的产品想法或业务需求</label>
-            <textarea
-              id="hero-brief-input"
-              rows="2"
-              maxlength="400"
-              placeholder="说说你想做的产品，或当前最耗时的业务卡点…"
-              class="w-full resize-none bg-transparent text-sm sm:text-[15px] text-white placeholder:text-neutral-500 focus:outline-none leading-relaxed"
-            ></textarea>
-            <div class="mt-2 flex items-center justify-between">
-              <span class="text-[11px] text-neutral-600">需求评审即技术评估 · 支持微信或邮件沟通</span>
-              <button
-                type="submit"
-                aria-label="带着需求去沟通"
-                class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/15 hover:bg-white hover:text-black text-white transition-colors shrink-0"
-              >
-                <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
-                  <path fill-rule="evenodd" d="M10 17a.75.75 0 01-.75-.75V5.612L5.29 9.77a.75.75 0 01-1.08-1.04l5.25-5.5a.75.75 0 011.08 0l5.25 5.5a.75.75 0 11-1.08 1.04l-3.96-4.158V16.25A.75.75 0 0110 17z" clip-rule="evenodd" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </form>
+        <p class="mt-3 text-center text-xs sm:text-sm text-neutral-500 max-w-lg">
+          产品设计与全栈开发合二为一 · 从需求梳理、MVP 规划到研发上线端到端落地
+        </p>
 
-        <!-- 两个极简细线胶囊按钮 -->
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+        <!-- 极简三栏工作室核心定位条（替换原输入框） -->
+        <div class="mt-9 w-full max-w-[660px] rounded-2xl bg-[#0B0B0B] border border-white/[0.11] grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]">
+          <div class="px-5 py-4 text-center sm:text-left">
+            <p class="text-[11px] font-mono text-neutral-500">01 · 双背景直通</p>
+            <p class="mt-1.5 text-sm font-medium text-white">需求评审即技术评估</p>
+          </div>
+          <div class="px-5 py-4 text-center sm:text-left">
+            <p class="text-[11px] font-mono text-neutral-500">02 · 全栈与 AI</p>
+            <p class="mt-1.5 text-sm font-medium text-white">官网 · 小程序 · 后台 · Agent</p>
+          </div>
+          <div class="px-5 py-4 text-center sm:text-left">
+            <p class="text-[11px] font-mono text-neutral-500">03 · 预算可控</p>
+            <p class="mt-1.5 text-sm font-medium text-white">先剪 MVP，拒绝堆砌</p>
+          </div>
+        </div>
+
+        <!-- 极简胶囊主次行动按钮 -->
+        <div class="mt-9 flex flex-wrap items-center justify-center gap-3.5">
+          <a href="about.html#contact" class="pill-btn-solid px-7 py-3 text-sm font-medium">
+            预约沟通
+          </a>
           <a href="capabilities.html" class="pill-btn px-7 py-3 text-sm font-normal">
             核心业务
           </a>
@@ -137,46 +134,26 @@
             <h2 id="bottom-cta-heading" class="mt-8 text-3xl sm:text-[42px] font-semibold tracking-tight text-white">
               有想法了，现在就开始。
             </h2>
+            <p class="mt-3 text-sm text-neutral-500">
+              服务初创团队、成长型企业及独立品牌 · 支持微信或邮件直接评估
+            </p>
 
-            <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <div class="mt-9 flex flex-wrap items-center justify-center gap-3.5">
+              <a href="about.html#contact" class="pill-btn-solid px-7 py-3 text-sm font-medium">
+                在线填写需求单
+              </a>
               <button
                 type="button"
                 data-copy="19932599869"
                 data-copy-label="微信 199 3259 9869"
-                class="pill-btn px-5 py-2.5 text-xs sm:text-sm tabular-nums"
+                class="pill-btn px-6 py-3 text-sm tabular-nums"
               >
                 微信 199 3259 9869
               </button>
-              <a href="mailto:dingxinglizi@outlook.com" class="pill-btn px-5 py-2.5 text-xs sm:text-sm">
+              <a href="mailto:dingxinglizi@outlook.com" class="pill-btn px-6 py-3 text-sm">
                 发邮件
               </a>
-              <a href="about.html#contact" class="pill-btn px-5 py-2.5 text-xs sm:text-sm">
-                在线需求单
-              </a>
             </div>
-
-            <!-- 单行居中圆角输入栏 -->
-            <form id="footer-brief-form" class="mt-9 w-full max-w-[440px]">
-              <div class="prompt-bar rounded-full pl-6 pr-2 py-2 flex items-center gap-3">
-                <label for="footer-brief-input" class="sr-only">输入你的想法快速沟通</label>
-                <input
-                  id="footer-brief-input"
-                  type="text"
-                  maxlength="240"
-                  placeholder="聊聊你的想法，我们一起评估"
-                  class="flex-1 bg-transparent text-sm text-white placeholder:text-neutral-500 focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  aria-label="带着想法去联系"
-                  class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/15 hover:bg-white hover:text-black text-white transition-colors shrink-0"
-                >
-                  <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
-                    <path fill-rule="evenodd" d="M10 17a.75.75 0 01-.75-.75V5.612L5.29 9.77a.75.75 0 01-1.08-1.04l5.25-5.5a.75.75 0 011.08 0l5.25 5.5a.75.75 0 11-1.08 1.04l-3.96-4.158V16.25A.75.75 0 0110 17z" clip-rule="evenodd" />
-                  </svg>
-                </button>
-              </div>
-            </form>
           </div>
 
           <div aria-hidden="true" class="perspective-grid-bottom"></div>

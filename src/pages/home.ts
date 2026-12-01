@@ -16,39 +16,6 @@ const SERVICE_IMAGES: Record<ServiceKey, { src: string; alt: string }> = {
   ai: { src: serviceAiImg, alt: 'AI Agent 与工作流自动化暗黑视觉' }
 };
 
-function initBriefForms(): void {
-  const bindForm = (formId: string, inputId: string) => {
-    const form = document.getElementById(formId) as HTMLFormElement | null;
-    const input = document.getElementById(inputId) as HTMLInputElement | HTMLTextAreaElement | null;
-    if (!form || !input) return;
-
-    const submitIdea = () => {
-      const value = input.value.trim();
-      const target = value
-        ? `about.html?idea=${encodeURIComponent(value)}#contact`
-        : 'about.html#contact';
-      window.location.href = target;
-    };
-
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      submitIdea();
-    });
-
-    if (input.tagName === 'TEXTAREA') {
-      input.addEventListener('keydown', (event) => {
-        if ((event as KeyboardEvent).key === 'Enter' && !(event as KeyboardEvent).shiftKey) {
-          event.preventDefault();
-          submitIdea();
-        }
-      });
-    }
-  };
-
-  bindForm('hero-brief-form', 'hero-brief-input');
-  bindForm('footer-brief-form', 'footer-brief-input');
-}
-
 function renderServiceGallery(): void {
   const grid = document.getElementById('moon-services-grid');
   if (!grid) return;
@@ -187,7 +154,6 @@ function initSplitShowcase(): void {
 }
 
 initEclipseHero();
-initBriefForms();
 renderServiceGallery();
 initSplitShowcase();
 initShell();
