@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#09090b" />
+    <meta name="theme-color" content="#000000" />
     <meta
       name="description"
       content="在线试用栗子软件科技整理的典型业务方案原型：序章·业务管理后台、知间·企业知识 Agent 与有序·审批工作流。"
@@ -12,60 +12,44 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <script type="module" src="./src/pages/work.ts"></script>
   </head>
-  <body class="bg-[#09090B] text-zinc-100 antialiased">
+  <body class="bg-black text-white antialiased">
     <!-- SITE_HEADER -->
 
     <main id="main">
-      <!-- 顶部标题与筛选 -->
-      <section aria-labelledby="work-title" class="py-14 lg:py-20 border-b border-white/[0.07]">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p class="text-xs font-medium tracking-widest uppercase text-[#E4D5B7]">方案原型</p>
-          <h1 id="work-title" class="mt-3 text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.03em] text-white leading-[1.2]">
-            点开即可试用界面与流程，<br class="hidden sm:inline" />开工前先把边界看清楚
-          </h1>
-          <p class="mt-4 text-[15px] sm:text-base text-zinc-400 leading-[1.8]">
-            围绕常见业务后台、企业知识检索与审批流转整理的交互原型，内置示例数据，方便您在沟通前直观体验我们的产品梳理与研发落地方式。
-          </p>
+      <section aria-labelledby="work-title" class="pt-20 pb-14 lg:pt-28 lg:pb-20">
+        <div class="max-w-[1200px] mx-auto px-6 sm:px-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+            <div class="max-w-xl">
+              <h1 id="work-title" class="text-4xl sm:text-[48px] font-semibold tracking-tight text-white leading-[1.15]">
+                方案原型
+              </h1>
+              <p class="mt-4 text-base text-neutral-500 leading-relaxed">
+                点开即可在线试用界面与流程，开工前先看清产品结构。
+              </p>
+            </div>
 
-          <div class="mt-8 inline-flex flex-wrap items-center justify-center gap-2" role="group" aria-label="按业务方向筛选">
-            <button type="button" data-filter="all" aria-pressed="true" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors bg-white text-zinc-950">
-              全部原型
-            </button>
-            <button type="button" data-filter="system" aria-pressed="false" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors bg-white/[0.04] text-zinc-400 hover:text-white border border-white/[0.08]">
-              业务后台
-            </button>
-            <button type="button" data-filter="ai" aria-pressed="false" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors bg-white/[0.04] text-zinc-400 hover:text-white border border-white/[0.08]">
-              AI Agent
-            </button>
-            <button type="button" data-filter="workflow" aria-pressed="false" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors bg-white/[0.04] text-zinc-400 hover:text-white border border-white/[0.08]">
-              工作流自动化
-            </button>
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="按方向筛选">
+              <button type="button" data-filter="all" aria-pressed="true" class="pill-btn-solid px-4 py-2 text-xs sm:text-sm font-medium">
+                全部
+              </button>
+              <button type="button" data-filter="system" aria-pressed="false" class="pill-btn px-4 py-2 text-xs sm:text-sm text-neutral-300">
+                业务后台
+              </button>
+              <button type="button" data-filter="ai" aria-pressed="false" class="pill-btn px-4 py-2 text-xs sm:text-sm text-neutral-300">
+                AI Agent
+              </button>
+              <button type="button" data-filter="workflow" aria-pressed="false" class="pill-btn px-4 py-2 text-xs sm:text-sm text-neutral-300">
+                审批工作流
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- 原型列表 -->
-      <section aria-label="原型列表" class="py-14 lg:py-20">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section aria-label="原型列表" class="pb-28">
+        <div class="max-w-[1200px] mx-auto px-6 sm:px-10">
           <div id="work-cards-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6"></div>
-          <p id="work-empty" hidden class="py-12 text-center text-sm text-zinc-500">暂无匹配原型，请切换其他分类查看。</p>
-        </div>
-      </section>
-
-      <!-- 底部咨询引导 -->
-      <section aria-labelledby="work-cta-title" class="py-14 lg:py-16 border-t border-white/[0.07] bg-[#0C0D11]">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div>
-            <h2 id="work-cta-title" class="text-xl sm:text-2xl font-semibold text-white">有类似业务想落地，或需要按您的场景重新设计？</h2>
-            <p class="mt-2 text-sm text-zinc-400">产品梳理与全栈开发一体化评估，帮您先定出最务实的 MVP 范围。</p>
-          </div>
-          <a
-            href="about.html#contact"
-            class="btn-fx btn-primary inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold shrink-0"
-          >
-            <span>预约需求沟通</span>
-            <span aria-hidden="true">→</span>
-          </a>
+          <p id="work-empty" hidden class="py-16 text-center text-sm text-neutral-500">暂无匹配原型。</p>
         </div>
       </section>
     </main>

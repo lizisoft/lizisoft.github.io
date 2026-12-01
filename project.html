@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#09090b" />
+    <meta name="theme-color" content="#000000" />
     <meta
       name="description"
       content="在线试用栗子软件科技交互方案原型：序章·业务管理后台、知间·企业知识 Agent 与有序·审批工作流。"
@@ -12,96 +12,81 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <script type="module" src="./src/pages/project.ts"></script>
   </head>
-  <body class="bg-[#09090B] text-zinc-100 antialiased">
+  <body class="bg-black text-white antialiased">
     <!-- SITE_HEADER -->
 
-    <main id="main" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20 lg:pt-12">
-      <!-- 顶部返回与方案切换条 -->
+    <main id="main" class="max-w-[1200px] mx-auto px-6 sm:px-10 pt-10 pb-24 lg:pt-14">
       <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/[0.08]">
-        <a href="work.html" class="inline-flex items-center gap-1.5 text-sm text-zinc-400 hover:text-white transition-colors">
+        <a href="work.html" class="inline-flex items-center gap-1.5 text-sm text-neutral-400 hover:text-white transition-colors">
           <span aria-hidden="true">←</span>
-          <span>返回方案原型</span>
+          <span>方案原型</span>
         </a>
 
         <div class="flex flex-wrap items-center gap-2" role="group" aria-label="切换方案原型">
-          <button type="button" data-concept-switch="operations" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-colors bg-white text-zinc-950">序章 · 业务管理后台</button>
-          <button type="button" data-concept-switch="agent" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-colors bg-white/[0.04] border border-white/[0.08] text-zinc-400 hover:text-white">知间 · 企业知识 Agent</button>
-          <button type="button" data-concept-switch="workflow" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-colors bg-white/[0.04] border border-white/[0.08] text-zinc-400 hover:text-white">有序 · 审批工作流</button>
+          <button type="button" data-concept-switch="operations" class="pill-btn-solid px-4 py-1.5 text-xs sm:text-sm font-medium">序章 · 业务管理后台</button>
+          <button type="button" data-concept-switch="agent" class="pill-btn px-4 py-1.5 text-xs sm:text-sm text-neutral-300">知间 · 企业知识 Agent</button>
+          <button type="button" data-concept-switch="workflow" class="pill-btn px-4 py-1.5 text-xs sm:text-sm text-neutral-300">有序 · 审批工作流</button>
         </div>
       </div>
 
-      <!-- 方案标题区 -->
-      <section aria-labelledby="project-title" class="pt-8 pb-8">
-        <p id="project-category" class="text-xs font-medium tracking-widest uppercase text-[#E4D5B7]">业务后台与管理系统</p>
-        <h1 id="project-title" class="mt-2.5 text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-white">
+      <section aria-labelledby="project-title" class="pt-10 pb-10">
+        <p id="project-category" class="text-xs text-neutral-500">业务后台与管理系统</p>
+        <h1 id="project-title" class="mt-2.5 text-3xl sm:text-[40px] font-semibold tracking-tight text-white">
           序章 · 业务管理后台
         </h1>
-        <p id="project-description" class="mt-3 text-[15px] text-zinc-400 leading-relaxed max-w-2xl"></p>
+        <p id="project-description" class="mt-3 text-sm sm:text-base text-neutral-400 leading-relaxed max-w-2xl"></p>
       </section>
 
-      <!-- 交互演示窗口（简洁暗黑桌面应用样式） -->
       <section id="experience" aria-label="交互原型演示">
-        <div class="specular-frame rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[460px]">
-          <aside class="lg:col-span-3 bg-[#0C0D11] border-b lg:border-b-0 lg:border-r border-white/[0.07] p-4 sm:p-5 flex flex-col justify-between gap-4">
+        <div class="rounded-2xl border border-white/[0.1] bg-[#0A0A0A] overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[460px]">
+          <aside class="lg:col-span-3 bg-[#060606] border-b lg:border-b-0 lg:border-r border-white/[0.08] p-5 flex flex-col justify-between gap-4">
             <div>
-              <div class="flex items-center gap-2.5 pb-4 border-b border-white/[0.07]">
-                <span id="demo-brand-icon" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-white text-zinc-950 text-sm font-bold">序</span>
-                <div>
-                  <p id="demo-brand-name" class="text-sm font-semibold text-white">序章</p>
-                  <p class="text-[11px] text-zinc-500">交互演示原型</p>
-                </div>
+              <div class="flex items-center gap-3 pb-4 border-b border-white/[0.08]">
+                <span id="demo-brand-icon" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white text-black text-sm font-bold">序</span>
+                <p id="demo-brand-name" class="text-sm font-semibold text-white">序章</p>
               </div>
               <div id="demo-tabs" role="tablist" aria-label="原型页面视图" class="mt-4 grid grid-cols-3 lg:grid-cols-1 gap-1.5"></div>
             </div>
-            <p class="hidden lg:block text-xs text-zinc-500 leading-relaxed">
-              前端交互演示环境，内置示例数据，刷新页面恢复初始状态。
+            <p class="hidden lg:block text-xs text-neutral-600 leading-relaxed">
+              内置示例数据，刷新页面恢复默认状态。
             </p>
           </aside>
 
-          <div class="lg:col-span-9 flex flex-col bg-[#101116]">
-            <div class="px-5 py-3.5 border-b border-white/[0.07] flex items-center justify-between text-xs text-zinc-500">
-              <span id="demo-breadcrumb" class="font-medium text-zinc-200">演示空间 / 项目总览</span>
-              <span class="text-[11px] text-zinc-500">可点击交互</span>
+          <div class="lg:col-span-9 flex flex-col bg-[#0C0C0C]">
+            <div class="px-6 py-4 border-b border-white/[0.08] flex items-center justify-between text-xs text-neutral-500">
+              <span id="demo-breadcrumb" class="font-medium text-neutral-200">演示空间 / 项目总览</span>
+              <span>交互原型</span>
             </div>
-            <div id="demo-view" role="tabpanel" tabindex="0" aria-live="polite" class="p-5 sm:p-7 flex-1"></div>
+            <div id="demo-view" role="tabpanel" tabindex="0" aria-live="polite" class="p-6 sm:p-8 flex-1"></div>
           </div>
         </div>
-        <p class="mt-3 text-xs text-zinc-500">
-          说明：本窗口用于演示界面信息结构与核心业务流程，数据均为示例内容，不连接外部生产系统。
-        </p>
       </section>
 
-      <!-- 核心设计思路 -->
-      <section aria-labelledby="context-title" class="mt-16 pt-12 border-t border-white/[0.07]">
-        <div class="max-w-3xl">
-          <p class="text-xs font-medium tracking-widest uppercase text-[#E4D5B7]">产品设计思路</p>
-          <h2 id="context-title" class="mt-2.5 text-2xl sm:text-3xl font-semibold text-white"></h2>
-          <p id="context-copy" class="mt-3 text-[15px] text-zinc-400 leading-[1.8]"></p>
+      <section aria-labelledby="context-title" class="mt-20 pt-14 border-t border-white/[0.08]">
+        <div class="max-w-2xl">
+          <h2 id="context-title" class="text-2xl sm:text-3xl font-semibold text-white"></h2>
+          <p id="context-copy" class="mt-3 text-sm sm:text-[15px] text-neutral-400 leading-[1.8]"></p>
         </div>
         <div id="approach-steps" class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5"></div>
       </section>
 
-      <!-- 原型范围与实际交付对照 -->
-      <section aria-labelledby="scope-title" class="mt-16 pt-12 border-t border-white/[0.07]">
-        <h2 id="scope-title" class="text-xl sm:text-2xl font-semibold text-white">演示范围与实际项目交付对照</h2>
-        <div id="scope-list" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4"></div>
+      <section aria-labelledby="scope-title" class="mt-20 pt-14 border-t border-white/[0.08]">
+        <h2 id="scope-title" class="text-xl sm:text-2xl font-semibold text-white">演示范围与正式交付</h2>
+        <div id="scope-list" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4"></div>
       </section>
 
-      <!-- 底部咨询与下一方案 -->
-      <section aria-labelledby="project-consult-title" class="mt-16">
-        <div class="specular-frame rounded-2xl p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div>
-            <h2 id="project-consult-title" class="text-xl sm:text-2xl font-semibold text-white">想基于类似结构为您的业务定制开发？</h2>
-            <p class="mt-2 text-sm text-zinc-400">带着贵司的实际流程和表格来聊，我们先帮您把 MVP 范围和成本评估清楚。</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-3 shrink-0">
-            <a id="project-brief-link" href="about.html?service=system#contact" class="btn-fx btn-primary px-5 py-2.5 rounded-xl text-sm font-semibold">
-              咨询此方案 →
-            </a>
-            <a id="next-project-link" href="project.html?project=agent" class="btn-fx btn-secondary px-5 py-2.5 rounded-xl text-sm font-medium">
-              下一个方案 →
-            </a>
-          </div>
+      <section aria-labelledby="project-consult-title" class="mt-20 pt-14 border-t border-white/[0.08] flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <h2 id="project-consult-title" class="text-xl sm:text-2xl font-semibold text-white">需要按您的业务定制开发？</h2>
+          <p class="mt-2 text-sm text-neutral-500">带着贵司的流程和表格来聊，我们先帮您把 MVP 范围和成本评估清楚。</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a id="project-brief-link" href="about.html?service=system#contact" class="pill-btn-solid px-6 py-2.5 text-sm font-medium">
+            咨询此方案
+          </a>
+          <a id="next-project-link" href="project.html?project=agent" class="pill-btn px-6 py-2.5 text-sm">
+            下一个方案 →
+          </a>
         </div>
       </section>
     </main>

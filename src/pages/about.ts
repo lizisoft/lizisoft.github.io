@@ -1,35 +1,20 @@
 import '../styles/main.css';
-import { copyToClipboard, enhanceSpotlightCards, initScrollReveals, initShell, showToast } from '../components/shell';
-import { ABOUT_PRINCIPLES, CONSULT_SERVICE_OPTIONS, type ConsultServiceKey } from '../data/about';
+import { copyToClipboard, initScrollReveals, initShell, showToast } from '../components/shell';
+import { CONSULT_SERVICE_OPTIONS, type ConsultServiceKey } from '../data/about';
 import { CORE_SERVICES } from '../data/services';
 import { SITE } from '../data/site';
 
-function renderPrinciples(): void {
-  const grid = document.getElementById('about-principles-grid');
-  if (!grid) return;
-
-  grid.innerHTML = ABOUT_PRINCIPLES.map(
-    (item, idx) => `<div class="studio-card reveal-target rounded-2xl p-6">
-      <div class="relative z-10">
-        <span class="text-xs font-mono text-[#E4D5B7]">0${idx + 1}</span>
-        <h3 class="mt-2.5 text-base font-semibold text-white">${item.title}</h3>
-        <p class="mt-2 text-sm text-zinc-400 leading-[1.75]">${item.description}</p>
-      </div>
-    </div>`
-  ).join('');
-}
-
 function renderScopeSummary(): void {
-  const grid = document.getElementById('about-scope-summary');
-  if (!grid) return;
+  const list = document.getElementById('about-scope-summary');
+  if (!list) return;
 
-  grid.innerHTML = CORE_SERVICES.map(
-    (service) => `<a href="capabilities.html#${service.id}" class="studio-card reveal-target rounded-xl p-4 block group">
-      <div class="relative z-10">
-        <span class="text-[11px] font-mono text-[#E4D5B7]">${service.number}</span>
-        <h3 class="mt-2 text-sm font-semibold text-white group-hover:text-[#E4D5B7] transition-colors">${service.title}</h3>
-        <p class="mt-1.5 text-xs text-zinc-400 leading-relaxed">${service.subtitle}</p>
+  list.innerHTML = CORE_SERVICES.map(
+    (service) => `<a href="capabilities.html#${service.id}" class="group py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-8">
+      <div class="flex items-baseline gap-4 shrink-0">
+        <span class="text-xs font-mono text-neutral-600">${service.number}</span>
+        <h3 class="text-base sm:text-lg font-medium text-white group-hover:text-neutral-300 transition-colors">${service.title}</h3>
       </div>
+      <p class="text-sm text-neutral-500 sm:text-right max-w-md leading-relaxed">${service.summary}</p>
     </a>`
   ).join('');
 }
@@ -57,10 +42,17 @@ function initConsultSection(): void {
     (opt) => `<option value="${opt.key}">${opt.label}</option>`
   ).join('');
 
-  const reqService = new URLSearchParams(window.location.search).get('service') as ConsultServiceKey | null;
+  const params = new URLSearchParams(window.location.search);
+  const reqService = params.get('service') as ConsultServiceKey | null;
   const matchedOption = CONSULT_SERVICE_OPTIONS.find((opt) => opt.key === reqService);
   if (matchedOption) {
     serviceSelect.value = matchedOption.key;
+  }
+
+  // 支持从首页输入框带入想法
+  const ideaFromHome = params.get('idea')?.trim();
+  if (ideaFromHome) {
+    messageInput.value = ideaFromHome;
   }
 
   const labelByKey = Object.fromEntries(
@@ -70,7 +62,7 @@ function initConsultSection(): void {
   const buildConsultSummary = (): { summary: string; serviceLabel: string } | null => {
     const message = messageInput.value.trim();
     if (!message) {
-      messageInput.setCustomValidity('请简单填写您想做的产品或要解决的问题。');
+      messageInput.setCustomValidity('请简单填写想做的产品或要解决的问题。');
       messageInput.reportValidity();
       return null;
     }
@@ -120,14 +112,14 @@ function initConsultSection(): void {
     if (modal && modalPreview) {
       if (modalFeedback) {
         modalFeedback.textContent = copied
-          ? `✓ 需求单已自动复制到剪贴板，可前往微信添加 ${SITE.phoneDisplay} 直接粘贴。`
-          : `您可以点击上方「复制需求单内容」或通过邮件发送。`;
+          ? `✓ 已复制到剪贴板，可直接发至微信 ${SITE.phoneDisplay}`
+          : '可点击上方按钮复制或通过邮件发送';
       }
     } else if (statusEl) {
-      statusEl.className = 'text-xs text-emerald-400 font-medium min-h-[1rem]';
+      statusEl.className = 'text-xs text-emerald-400 min-h-[1rem]';
       statusEl.textContent = copied
-        ? `✓ 需求单已复制！请添加微信 ${SITE.phoneDisplay} 直接粘贴发送。`
-        : `请手动复制需求说明，并添加微信 ${SITE.phoneDisplay}。`;
+        ? `✓ 已复制，请添加微信 ${SITE.phoneDisplay} 直接粘贴。`
+        : `请手动复制并添加微信 ${SITE.phoneDisplay}。`;
     }
   };
 
@@ -161,8 +153,8 @@ function initConsultSection(): void {
     const copied = await copyToClipboard(modalPreview.value);
     if (modalFeedback) {
       modalFeedback.textContent = copied
-        ? `✓ 已复制最新需求单内容！请前往微信（${SITE.phoneDisplay}）粘贴发送。`
-        : '请全选上方文本框按 Ctrl+C 复制。';
+        ? `✓ 已复制最新内容，可前往微信（${SITE.phoneDisplay}）粘贴`
+        : '请手动全选复制';
     }
   });
 
@@ -170,8 +162,8 @@ function initConsultSection(): void {
     const copied = await copyToClipboard(SITE.phoneRaw);
     if (modalFeedback) {
       modalFeedback.textContent = copied
-        ? `✓ 微信号 ${SITE.phoneDisplay} 已复制，可直接前往微信搜索添加。`
-        : `请手动添加微信号：${SITE.phoneDisplay}`;
+        ? `✓ 微信号 ${SITE.phoneDisplay} 已复制`
+        : `请手动添加：${SITE.phoneDisplay}`;
     }
   });
 
@@ -182,9 +174,7 @@ function initConsultSection(): void {
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && modal && !modal.hidden) {
-      closeConfirmModal();
-    }
+    if (event.key === 'Escape' && modal && !modal.hidden) closeConfirmModal();
   });
 
   document.querySelectorAll<HTMLButtonElement>('[data-contact-copy]').forEach((button) => {
@@ -192,9 +182,7 @@ function initConsultSection(): void {
       const value = button.dataset.contactCopy ?? '';
       if (!value) return;
       const copied = await copyToClipboard(value);
-      if (copied) {
-        showToast(`已复制到剪贴板：${value}`);
-      }
+      if (copied) showToast(`已复制：${value}`);
       if (contactCopyStatus) {
         contactCopyStatus.textContent = copied ? `已复制到剪贴板：${value}` : `请手动复制：${value}`;
       }
@@ -202,9 +190,7 @@ function initConsultSection(): void {
   });
 }
 
-renderPrinciples();
 renderScopeSummary();
-initShell(3);
-enhanceSpotlightCards();
+initShell();
 initScrollReveals();
 initConsultSection();
