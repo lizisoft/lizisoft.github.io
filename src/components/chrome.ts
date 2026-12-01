@@ -1,6 +1,39 @@
 import { COPY_YEAR, SITE, type PageId } from '../data/site';
 
 /**
+ * 渲染「光蚀栗实」矢量品牌徽标（方案 A 图标）
+ */
+function renderBrandMark(sizeClass: string, maskId: string): string {
+  return `<svg aria-hidden="true" class="${sizeClass} text-white shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <mask id="${maskId}">
+      <rect width="32" height="32" fill="white"/>
+      <path d="M4 13.2L28 8.2" stroke="black" stroke-width="2.1"/>
+      <path d="M4 19.2L28 14.2" stroke="black" stroke-width="2.1"/>
+      <path d="M5 25.0L27 20.4" stroke="black" stroke-width="1.9"/>
+    </mask>
+  </defs>
+  <path mask="url(#${maskId})" d="M16 3.5C17.4 6.2 26.5 11.4 26.5 19.2C26.5 24.9 22 28.5 16 28.5C10 28.5 5.5 24.9 5.5 19.2C5.5 11.4 14.6 6.2 16 3.5Z" fill="currentColor"/>
+</svg>`;
+}
+
+/**
+ * 渲染宽字距现代几何黑体 + 英文副标字标（方案 B 字体排版）
+ */
+function renderBrandWordmark(size: 'sm' | 'md' = 'sm'): string {
+  if (size === 'md') {
+    return `<span class="flex flex-col leading-none">
+  <span class="text-[15px] font-semibold tracking-[0.15em] text-white">${SITE.brandName}</span>
+  <span class="mt-[4px] text-[9.5px] font-normal tracking-[0.26em] text-neutral-500 uppercase">LIZI STUDIO</span>
+</span>`;
+  }
+  return `<span class="flex flex-col leading-none">
+  <span class="text-[14px] font-semibold tracking-[0.14em] text-white">${SITE.brandName}</span>
+  <span class="mt-[3px] text-[9px] font-normal tracking-[0.25em] text-neutral-500 uppercase">LIZI STUDIO</span>
+</span>`;
+}
+
+/**
  * 渲染 Moonshot 级极简无边框透明顶部导航栏（零按钮堆砌、纯粹留白）
  */
 export function renderHeader(activePage: PageId): string {
@@ -28,12 +61,8 @@ export function renderHeader(activePage: PageId): string {
 <header class="moon-header sticky top-0 z-40 h-[72px]">
   <div class="max-w-[1200px] mx-auto h-full px-6 sm:px-10 flex items-center justify-between gap-8">
     <a href="index.html" aria-label="${SITE.brandName}首页" class="inline-flex items-center gap-3 shrink-0 group">
-      <svg aria-hidden="true" class="w-6 h-6 text-white transition-transform duration-300 group-hover:scale-105" viewBox="0 0 28 28" fill="none">
-        <circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.9"/>
-        <path d="M9.5 9.5V18.5H19" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
-        <circle cx="18.8" cy="9.5" r="1.8" fill="currentColor"/>
-      </svg>
-      <span class="text-[15px] font-semibold tracking-tight text-white">${SITE.brandName}</span>
+      ${renderBrandMark('w-[26px] h-[26px]', 'lizi-mark-header')}
+      ${renderBrandWordmark('sm')}
     </a>
 
     <nav class="hidden md:flex items-center gap-9" aria-label="主导航">
@@ -69,13 +98,9 @@ export function renderFooter(_activePage: PageId): string {
   <div class="relative z-10 max-w-[1200px] mx-auto px-6 sm:px-10">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-20">
       <div class="md:col-span-5 space-y-5">
-        <a href="index.html" class="inline-flex items-center gap-3">
-          <svg aria-hidden="true" class="w-6 h-6 text-white" viewBox="0 0 28 28" fill="none">
-            <circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.9"/>
-            <path d="M9.5 9.5V18.5H19" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
-            <circle cx="18.8" cy="9.5" r="1.8" fill="currentColor"/>
-          </svg>
-          <span class="text-base font-semibold tracking-tight text-white">${SITE.brandName}</span>
+        <a href="index.html" class="inline-flex items-center gap-3 group">
+          ${renderBrandMark('w-7 h-7', 'lizi-mark-footer')}
+          ${renderBrandWordmark('md')}
         </a>
         <p class="text-xs sm:text-[13px] text-neutral-500 leading-relaxed max-w-xs">
           以产品思维驱动的全栈软件与 AI 开发工作室。<br />

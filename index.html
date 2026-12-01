@@ -119,11 +119,18 @@
           <div aria-hidden="true" class="perspective-grid-top"></div>
 
           <div class="relative z-10 -my-6 flex flex-col items-center text-center">
-            <!-- 居中极简工作室徽标 -->
+            <!-- 居中极简工作室徽标（光蚀栗实） -->
             <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#0C0C0C] border border-white/[0.16] shadow-[0_0_50px_rgba(255,255,255,0.08)]">
-              <svg aria-hidden="true" class="w-8 h-8 text-white" viewBox="0 0 32 32" fill="none">
-                <path d="M10 8V24H23" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/>
-                <circle cx="22.5" cy="9.5" r="2.4" fill="#FFFFFF"/>
+              <svg aria-hidden="true" class="w-9 h-9 text-white" viewBox="0 0 32 32" fill="none">
+                <defs>
+                  <mask id="lizi-mark-cta">
+                    <rect width="32" height="32" fill="white"/>
+                    <path d="M4 13.2L28 8.2" stroke="black" stroke-width="2.1"/>
+                    <path d="M4 19.2L28 14.2" stroke="black" stroke-width="2.1"/>
+                    <path d="M5 25.0L27 20.4" stroke="black" stroke-width="1.9"/>
+                  </mask>
+                </defs>
+                <path mask="url(#lizi-mark-cta)" d="M16 3.5C17.4 6.2 26.5 11.4 26.5 19.2C26.5 24.9 22 28.5 16 28.5C10 28.5 5.5 24.9 5.5 19.2C5.5 11.4 14.6 6.2 16 3.5Z" fill="currentColor"/>
               </svg>
             </div>
 

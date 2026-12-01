@@ -1,6 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#111216"/>
-  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2"/>
-  <path d="M21 16V48H45V41H28V16H21Z" fill="#FAFAFA"/>
-  <circle cx="43" cy="21" r="4" fill="#E4D5B7"/>
+  <defs>
+    <mask id="lizi-favicon-cut">
+      <rect width="64" height="64" fill="#FFFFFF"/>
+      <path d="M12 27.6L52 19.2" stroke="#000000" stroke-width="3.6"/>
+      <path d="M12 37.6L52 29.2" stroke="#000000" stroke-width="3.6"/>
+      <path d="M14 47.4L50 39.8" stroke="#000000" stroke-width="3.2"/>
+    </mask>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#080808"/>
+  <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="13.75" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="2"/>
+  <path mask="url(#lizi-favicon-cut)" d="M32 10.5C34.4 15.1 49.5 23.8 49.5 37.2C49.5 46.8 42.1 53 32 53C21.9 53 14.5 46.8 14.5 37.2C14.5 23.8 29.6 15.1 32 10.5Z" fill="#FFFFFF"/>
 </svg>
