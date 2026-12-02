@@ -74,7 +74,7 @@ export const SHOWCASE_SLIDES: readonly ShowcaseSlide[] = [
     title: '端到端全栈交付',
     description:
       '覆盖 Web 官网、微信/支付宝小程序与企业 ERP/CRM 后台。结合 AI 研发工作流，以更可控的预算和周期跑通业务。',
-    ctaLabel: '试用后台原型',
+    ctaLabel: '查看管理后台方案',
     href: 'project.html?project=operations'
   },
   {
@@ -82,8 +82,8 @@ export const SHOWCASE_SLIDES: readonly ShowcaseSlide[] = [
     imageKey: 'ai',
     title: '可控的 AI 落地',
     description:
-      '围绕降本增效定制大模型智能体、企业知识库与审批工作流，每条回复可溯源、关键决策由人把关。',
-    ctaLabel: '试用 AI 原型',
+      '围绕降本增效定制企业知识库、AI 客服与日常审批自动化，帮团队省下重复答疑和手工汇总的时间。',
+    ctaLabel: '查看 AI 落地方案',
     href: 'project.html?project=agent'
   }
 ];

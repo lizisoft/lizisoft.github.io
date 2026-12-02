@@ -153,12 +153,12 @@ export function renderFooter(_activePage: PageId): string {
       </div>
 
       <div class="md:col-span-2">
-        <h2 class="text-xs font-medium text-neutral-500">方案原型</h2>
+        <h2 class="text-xs font-medium text-neutral-500">解决方案</h2>
         <ul class="mt-5 space-y-3.5 text-sm text-neutral-300 whitespace-nowrap">
-          <li><a href="project.html?project=operations" class="hover:text-white transition-colors">业务管理后台</a></li>
-          <li><a href="project.html?project=agent" class="hover:text-white transition-colors">企业知识 Agent</a></li>
-          <li><a href="project.html?project=workflow" class="hover:text-white transition-colors">审批工作流</a></li>
-          <li><a href="work.html" class="hover:text-white transition-colors">全部原型</a></li>
+          <li><a href="project.html?project=operations" class="hover:text-white transition-colors">客户与订单后台</a></li>
+          <li><a href="project.html?project=miniprogram" class="hover:text-white transition-colors">商业小程序</a></li>
+          <li><a href="project.html?project=agent" class="hover:text-white transition-colors">AI 知识与客服</a></li>
+          <li><a href="project.html?project=workflow" class="hover:text-white transition-colors">审批与自动化</a></li>
         </ul>
       </div>
 

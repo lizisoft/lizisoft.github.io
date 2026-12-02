@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#000000" />
     <meta
       name="description"
-      content="在线试用栗子软件科技整理的典型业务方案原型：业务管理后台、企业知识 Agent 与审批工作流。"
+      content="查看栗子软件科技面向企业的四大成熟解决方案：客户订单与业务管理后台、微信/支付宝商业小程序、企业 AI 知识库与客服助手、日常审批与跨工具自动化。"
     />
-    <title>方案原型 — 栗子软件科技</title>
+    <title>解决方案 — 栗子软件科技</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <script type="module" src="./src/pages/work.ts"></script>
   </head>
@@ -21,35 +21,38 @@
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
             <div class="max-w-xl">
               <h1 id="work-title" class="text-4xl sm:text-[48px] font-semibold tracking-tight text-white leading-[1.15]">
-                方案原型
+                解决方案
               </h1>
               <p class="mt-4 text-base text-neutral-500 leading-relaxed">
-                点开即可在线试用界面与流程，开工前先看清产品结构。
+                看看同类业务是怎么跑通的，按您的实际场景裁剪落地。
               </p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="按方向筛选">
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="按业务方向筛选">
               <button type="button" data-filter="all" aria-pressed="true" class="pill-btn-solid px-4 py-2 text-xs sm:text-sm font-medium">
                 全部
               </button>
               <button type="button" data-filter="system" aria-pressed="false" class="pill-btn px-4 py-2 text-xs sm:text-sm text-neutral-300">
                 业务后台
               </button>
+              <button type="button" data-filter="miniprogram" aria-pressed="false" class="pill-btn px-4 py-2 text-xs sm:text-sm text-neutral-300">
+                商业小程序
+              </button>
               <button type="button" data-filter="ai" aria-pressed="false" class="pill-btn px-4 py-2 text-xs sm:text-sm text-neutral-300">
-                AI Agent
+                AI 知识库
               </button>
               <button type="button" data-filter="workflow" aria-pressed="false" class="pill-btn px-4 py-2 text-xs sm:text-sm text-neutral-300">
-                审批工作流
+                自动化流程
               </button>
             </div>
           </div>
         </div>
       </section>
 
-      <section aria-label="原型列表" class="pb-28">
+      <section aria-label="解决方案列表" class="pb-28">
         <div class="max-w-[1200px] mx-auto px-6 sm:px-10">
-          <div id="work-cards-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6"></div>
-          <p id="work-empty" hidden class="py-16 text-center text-sm text-neutral-500">暂无匹配原型。</p>
+          <div id="work-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+          <p id="work-empty" hidden class="py-16 text-center text-sm text-neutral-500">暂无匹配方案。</p>
         </div>
       </section>
     </main>

@@ -1,263 +1,233 @@
 import serviceAiImg from '../assets/images/service-ai.jpg';
+import serviceMiniprogramImg from '../assets/images/service-miniprogram.jpg';
 import serviceProductImg from '../assets/images/service-product.jpg';
 import serviceSystemImg from '../assets/images/service-system.jpg';
 
-export type ConceptId = 'operations' | 'agent' | 'workflow';
+export type SolutionId = 'operations' | 'miniprogram' | 'agent' | 'workflow';
 
-export interface ConceptTabSpec {
-  id: string;
-  label: string;
-}
-
-export interface ConceptScopeRow {
+export interface SolutionSpec {
+  id: SolutionId;
+  index: string;
   title: string;
-  detail: string;
-  includedInDemo: boolean;
-}
-
-export interface ConceptSpec {
-  id: ConceptId;
-  name: string;
-  subtitle: string;
+  shortName: string;
   categoryTag: string;
-  filterCategory: 'system' | 'ai' | 'workflow';
-  serviceKey: 'system' | 'ai';
+  filterCategory: 'system' | 'miniprogram' | 'ai' | 'workflow';
+  serviceKey: 'system' | 'miniprogram' | 'ai';
   image: string;
   imageAlt: string;
-  shortSummary: string;
-  contextTitle: string;
-  contextBody: string;
-  approachSteps: readonly { title: string; detail: string }[];
-  scopes: readonly ConceptScopeRow[];
-  tabs: readonly ConceptTabSpec[];
-  nextId: ConceptId;
+  oneLiner: string;
+  audience: string;
+  outcome: string;
+  cycle: string;
+  beforeItems: readonly string[];
+  afterItems: readonly string[];
+  usageSteps: readonly { step: string; title: string; detail: string }[];
+  deliverables: readonly { title: string; detail: string }[];
+  nextId: SolutionId;
 }
 
-export const CONCEPTS: Record<ConceptId, ConceptSpec> = {
+export const SOLUTIONS: Record<SolutionId, SolutionSpec> = {
   operations: {
     id: 'operations',
-    name: '01',
-    subtitle: '业务管理后台',
-    categoryTag: '业务后台与管理系统',
+    index: '01',
+    title: '客户订单与业务管理后台',
+    shortName: '客户与订单后台',
+    categoryTag: '业务后台',
     filterCategory: 'system',
     serviceKey: 'system',
     image: serviceSystemImg,
-    imageAlt: '业务后台与管理系统暗黑立体结构图',
-    shortSummary: '把散落在表格和群聊里的订单进展、待办归属与操作记录收进同一套工作台。',
-    contextTitle: '任务发在群里，进度还得逐个追问',
-    contextBody:
-      '团队变大后，客户需求、排期变更和验收口径往往散落在多份表格与聊天记录里。这套原型展示了如何把项目总览、任务确认与操作留痕放进同一个视角。',
-    approachSteps: [
+    imageAlt: '客户订单与业务管理后台视觉图',
+    oneLiner: '把微信群派活和零散 Excel 收进同一套后台，客户跟进、订单进度和业绩汇总一屏看清。',
+    audience: '贸易、服务、项目交付等成长型团队',
+    outcome: '进度透明、减少漏单错单',
+    cycle: '通常 3 ~ 5 周上线首版',
+    beforeItems: [
+      '客户报价、交期改动全在微信群里口头沟通，事后翻不到记录',
+      '销售、跟单、财务各维护一张 Excel，月底对账经常对不上',
+      '老板想看当前哪些订单快超期，必须挨个找负责人问一遍'
+    ],
+    afterItems: [
+      '所有客户资料、订单状态和变更记录集中在同一套后台，随时可查',
+      '不同岗位只看自己权限内的数据，跟单改了状态，财务和交付同步可见',
+      '老板打开手机或电脑就能看清待处理订单、回款进度和团队产出'
+    ],
+    usageSteps: [
       {
-        title: '进展与负责人一眼看清',
-        detail: '在项目总览直接看到当前推进阶段，点进任务就能明确谁在负责、还卡在哪个确认环节。'
+        step: '01',
+        title: '客户与订单统一建档',
+        detail: '销售录入客户需求与报价，自动生成订单编号，告别不同表格来回复制粘贴。'
       },
       {
-        title: '背景说明与验收标准就近放',
-        detail: '任务旁边集中展示需求背景与核对要点，不用在几百条聊天记录里反复往上翻。'
+        step: '02',
+        title: '节点推进自动留痕',
+        detail: '发货、改期、验收每一步点一下确认，系统自动记下操作人和时间，责任一目了然。'
       },
       {
-        title: '状态确认自动留痕',
-        detail: '在演示中确认示例任务后，待办数量与操作记录会同步更新，方便事后复盘核对。'
+        step: '03',
+        title: '经营看板实时汇总',
+        detail: '自动统计本月成交、在途订单与异常提醒，不用再等财务和运营手工拼报表。'
       }
     ],
-    scopes: [
-      { title: '界面结构与项目总览视图', detail: '项目进展统计与个人待办列表', includedInDemo: true },
-      { title: '任务确认与留痕联动', detail: '前端页面内切换状态并实时更新记录', includedInDemo: true },
-      { title: '组织账号体系与数据库', detail: '按部门与角色配置数据权限及持久化存储', includedInDemo: false },
-      { title: '既有系统接口打通与上线', detail: '按实际业务对接企业微信、钉钉或既有 ERP', includedInDemo: false }
+    deliverables: [
+      { title: '贴合业务的定制后台', detail: '按您现有的表格字段和流转习惯定制，员工上手零负担' },
+      { title: '多角色权限管理', detail: '老板、主管、销售、财务分级授权，核心客户资料不外泄' },
+      { title: '数据导出与接口对接', detail: '支持一键导出 Excel，并可按需打通企业微信、钉钉提醒' },
+      { title: '独立部署与操作交接', detail: '部署上线后提供清晰使用指南，并协助团队平稳切入日常使用' }
     ],
-    tabs: [
-      { id: 'overview', label: '项目总览' },
-      { id: 'tasks', label: '任务确认' },
-      { id: 'activity', label: '操作记录' }
+    nextId: 'miniprogram'
+  },
+  miniprogram: {
+    id: 'miniprogram',
+    index: '02',
+    title: '微信 / 支付宝商业小程序',
+    shortName: '商业小程序',
+    categoryTag: '小程序定制',
+    filterCategory: 'miniprogram',
+    serviceKey: 'miniprogram',
+    image: serviceMiniprogramImg,
+    imageAlt: '微信与支付宝商业小程序定制视觉图',
+    oneLiner: '在微信里直接跑通展示、预约下单、在线支付与会员复购，把流量沉淀在自己的私域里。',
+    audience: '独立品牌、本地服务、消费零售与私域运营团队',
+    outcome: '成交路径更短、客户留存更高',
+    cycle: '通常 3 ~ 6 周上架首版',
+    beforeItems: [
+      '客户加了微信还得反复发图文介绍、手动登记预约时间，容易流失',
+      '用通用模板小程序功能臃肿、界面千篇一律，拉低品牌质感',
+      '平台抽佣越来越高，老客户复购缺少自己的会员和优惠触达渠道'
+    ],
+    afterItems: [
+      '客户点开小程序就能浏览商品或服务、选时间直接下单付款，全程自助',
+      '视觉与交互按品牌调性定制，下单路径极简，明显提升转化率',
+      '订单、会员积分、优惠券和消息提醒统一在后台管理，老客复购更省心'
+    ],
+    usageSteps: [
+      {
+        step: '01',
+        title: '扫码即用，无需下载',
+        detail: '客户从公众号、微信群或朋友圈点开即进首页，快速看懂核心商品与服务。'
+      },
+      {
+        step: '02',
+        title: '在线预约或直接成交',
+        detail: '选规格、挑时段、微信一键支付，订单实时推送到商家后台与微信提醒。'
+      },
+      {
+        step: '03',
+        title: '核销履约与会员复购',
+        detail: '到店扫码核销或在线发货，自动累计会员权益，支持老带新与券包回访。'
+      }
+    ],
+    deliverables: [
+      { title: '微信 / 支付宝小程序端', detail: '按品牌风格定制页面，覆盖核心下单、预约或工具使用闭环' },
+      { title: '配套商家运营后台', detail: '商品上下架、订单处理、核销统计与会员管理一站搞定' },
+      { title: '支付与消息接口打通', detail: '完整接入微信支付、授权登录与订单状态订阅消息' },
+      { title: '全流程协助提审上架', detail: '协助完成资质配置、审核提交与上线后的首轮调优' }
     ],
     nextId: 'agent'
   },
   agent: {
     id: 'agent',
-    name: '02',
-    subtitle: '企业知识 Agent',
-    categoryTag: 'AI Agent',
+    index: '03',
+    title: '企业 AI 知识库与客服助手',
+    shortName: 'AI 知识与客服',
+    categoryTag: 'AI 落地应用',
     filterCategory: 'ai',
     serviceKey: 'ai',
     image: serviceAiImg,
-    imageAlt: '企业知识库与大模型智能体暗黑结构图',
-    shortSummary: '基于企业确认可用的文档库回答常见问题，每条回复旁边直接附上可核对的原文出处。',
-    contextTitle: '制度和产品资料都写好了，大家还是反复来问',
-    contextBody:
-      '团队资料一多，新人和一线同事很难快速翻到最新版口径，熟悉业务的人每天都要停下来答疑。这套原型重点演示“回答可溯源”和“按权限检索”两个边界。',
-    approachSteps: [
+    imageAlt: '企业 AI 知识库与客服助手视觉图',
+    oneLiner: '把产品手册、报价规则和公司制度装进专属 AI 助手，员工和客户随时问、秒出准确答案。',
+    audience: '产品线多、新人培养慢、重复答疑耗时的企业',
+    outcome: '减少 70%+ 重复问询、统一对外口径',
+    cycle: '通常 2 ~ 4 周上线首版',
+    beforeItems: [
+      '产品资料和制度散落在不同文件夹和聊天记录里，新人根本找不到最新版',
+      '老员工和主管每天反复回答相同的业务、报价和售后问题，精力被切碎',
+      '直接用公共大模型容易胡说八道，不敢拿来回复真实客户或查内部规范'
+    ],
+    afterItems: [
+      '只基于公司确认过的最新文档作答，每条回答都附上对应的文件出处方便核对',
+      '不同部门只查自己有权看的内容，薪资、底价等敏感资料严格隔离',
+      '遇到资料里没写或需要特批报价的情况，直接提示并转人工处理，不越权乱承诺'
+    ],
+    usageSteps: [
       {
-        title: '先做权限过滤，再做检索',
-        detail: '在真实落地系统里，服务端会先校验提问人身份，只检索其有权查阅的文档目录。'
+        step: '01',
+        title: '导入公司现有资料',
+        detail: '把平时用的产品说明书、PDF 手册、常见问题表和制度文档直接同步进知识库。'
       },
       {
-        title: '回答与原文并排对照',
-        detail: '每条回复下方附带对应的制度标题、章节和版本号，点击就能跳到原文片段核对。'
+        step: '02',
+        title: '像聊微信一样直接提问',
+        detail: '员工或客服直接问“这款产品保修怎么算”“大单怎么申请折扣”，几秒拿到标准答复。'
       },
       {
-        title: '关键决策保留人工复核',
-        detail: '遇到文档依据不足或涉及对外报价承诺时，明确提示边界并交由负责人把关。'
+        step: '03',
+        title: '核对来源，放心使用',
+        detail: '每条回复标注引用的文档名称和章节，点开即可核对原文，资料更新后回复自动同步。'
       }
     ],
-    scopes: [
-      { title: '三组常见业务问答切换', detail: '内置新人入职、项目启动、报价变更 3 组场景', includedInDemo: true },
-      { title: '原文出处定位与权限边界说明', detail: '支持点击出处直接查看对应文档原文', includedInDemo: true },
-      { title: '文档解析切片与检索调优', detail: '对接实际资料库、配置召回策略与模型调用', includedInDemo: false },
-      { title: '企业身份认证与数据隔离', detail: '按岗位角色在服务端控制文档可见范围', includedInDemo: false }
-    ],
-    tabs: [
-      { id: 'overview', label: '问答空间' },
-      { id: 'sources', label: '引用原文' },
-      { id: 'boundary', label: '权限边界' }
+    deliverables: [
+      { title: '专属企业知识库后台', detail: '支持随时上传、更新和停用文档，维护成本极低' },
+      { title: '可控的 AI 问答与客服助手', detail: '紧扣内部资料回答，减少幻觉，关键问题支持转人工' },
+      { title: '分岗位文档可见权限', detail: '按部门与角色隔离查阅范围，保障商业资料安全' },
+      { title: '多端接入与样本调优', detail: '可嵌入官网、内部后台或企业微信，用真实问题逐条测试验收' }
     ],
     nextId: 'workflow'
   },
   workflow: {
     id: 'workflow',
-    name: '03',
-    subtitle: '审批工作流',
+    index: '04',
+    title: '日常审批与跨工具自动化',
+    shortName: '审批与自动化',
     categoryTag: '工作流自动化',
     filterCategory: 'workflow',
     serviceKey: 'ai',
     image: serviceProductImg,
-    imageAlt: '自动化审批与流程编排暗黑结构图',
-    shortSummary: '按金额和条件自动校验材料、匹配审批路径，支持分步模拟与运行日志追踪。',
-    contextTitle: '申请发出去之后，不知道卡在谁手里',
-    contextBody:
-      '常规采购或业务申请靠群聊转发和人工登记，很容易漏单或拖延。这套原型演示了从提交校验、金额路由判断到送达人工审批节点的完整流转过程。',
-    approachSteps: [
+    imageAlt: '日常审批与跨工具自动化视觉图',
+    oneLiner: '打通表单、表格、业务后台和微信提醒，让采购审批、数据汇总和异常通知自动流转。',
+    audience: '每天大量手工导表、群里催审批、跨软件搬数据的团队',
+    outcome: '解放重复人工、流程不再卡壳漏单',
+    cycle: '通常 1 ~ 3 周落地见效',
+    beforeItems: [
+      '采购、报销或用印申请靠群里发消息，漏填凭证来回返工，不知道卡在谁手里',
+      '表单收上来的线索或订单，每天还得安排专人手工一条条录入另一个系统',
+      '客户超期未跟进、库存低于警戒线全靠人工肉眼盯，发现时往往已经晚了'
+    ],
+    afterItems: [
+      '提交申请时自动核对必填项和凭证，漏填当场提醒补齐，不浪费审批人时间',
+      '按金额大小、部门或业务类型自动路由给对应负责人，审批结果同步写回台账',
+      '跨工具数据定时或实时同步，遇到异常情况第一时间推送消息提醒人工介入'
+    ],
+    usageSteps: [
       {
-        title: '提交前先核验必填信息',
-        detail: '自动检查金额、用途与凭证是否齐备，漏填时当场退回申请人补充，减少来回沟通。'
+        step: '01',
+        title: '梳理最费人工的环节',
+        detail: '不用推翻您现有的工具，先挑出每天最耗时的 1~2 条重复流程作为切入点。'
       },
       {
-        title: '按规则自动匹配审批路径',
-        detail: '演示中可以切换小额与大额两档采购单，直观对比系统如何路由给不同负责人。'
+        step: '02',
+        title: '设定清晰流转规则',
+        detail: '比如“5000 元以下部门主管批、以上财务和老板批”“新线索 10 分钟自动分配提醒”。'
       },
       {
-        title: '流转留痕，但不越权代批',
-        detail: '每一步规则判定都写入运行日志，抵达审批节点后仍由对应负责人作出最终决定。'
+        step: '03',
+        title: '自动执行，人工兜底',
+        detail: '系统 24 小时按规则自动跑通同步与提醒，最终审批拍板和异常处理始终由人掌控。'
       }
     ],
-    scopes: [
-      { title: '两档采购金额路径切换', detail: '对比 ¥3,200 与 ¥12,800 的审批分支路由', includedInDemo: true },
-      { title: '分步模拟推进与日志同步', detail: '完整走通提交、校验、路由与抵达人工审批', includedInDemo: true },
-      { title: '企业微信 / 钉钉通知对接', detail: '连接真实组织架构与消息卡片提醒', includedInDemo: false },
-      { title: '退回、撤回与异常重试机制', detail: '覆盖实际审批中的撤回、加签与失败告警', includedInDemo: false }
-    ],
-    tabs: [
-      { id: 'overview', label: '流程画布' },
-      { id: 'runs', label: '运行记录' },
-      { id: 'rules', label: '路由规则' }
+    deliverables: [
+      { title: '自动化流程搭建与联调', detail: '把您现有的表单、表格、后台与企业微信/钉钉串成自动链路' },
+      { title: '条件分支与审批路由', detail: '按金额、类型或状态自动分发任务，全程保留流转记录' },
+      { title: '异常告警与人工兜底', detail: '遇到漏填、超时或接口异常第一时间通知责任人，绝不静默丢单' },
+      { title: '规则文档与交接培训', detail: '交付清晰配置说明，后续微调规则简单透明' }
     ],
     nextId: 'operations'
   }
 };
 
-export interface AgentQuestionPreset {
-  id: string;
-  tag: string;
-  question: string;
-  answerLead: string;
-  bullets: readonly string[];
-  sourceTitle: string;
-  sourceVersion: string;
-  sectionTitle: string;
-  docHeading: string;
-  quote: string;
-  docContext: string;
-  maintainer: string;
-}
-
-export const AGENT_PRESET_QUESTIONS: readonly AgentQuestionPreset[] = [
-  {
-    id: 'onboarding',
-    tag: '新同事入职',
-    question: '新同事入职第一周，需要完成哪些准备？',
-    answerLead: '按内部入职指引，建议按顺序完成以下三件事：',
-    bullets: [
-      '开通工作账号，按岗位申请常用业务系统与资料目录权限。',
-      '与直属负责人对齐第一周的任务清单和日常协作对接人。',
-      '熟悉团队文档存放位置与常用沟通节奏，约一次简短的业务介绍。'
-    ],
-    sourceTitle: '团队入职指引',
-    sourceVersion: 'v1.2 · 内部通用',
-    sectionTitle: '第 2 节 · 入职第一周',
-    docHeading: '入职第一周准备事项',
-    quote: '入职第一周，请先完成工作账号与基础工具权限申请，并与直属负责人共同确认首周工作计划。',
-    docContext:
-      '权限开通遵循最小够用原则，如涉及特殊业务系统权限，由直属负责人确认后补充开通。',
-    maintainer: '行政与协作负责人'
-  },
-  {
-    id: 'kickoff',
-    tag: '项目启动',
-    question: '一个定制开发项目启动前，需要确认哪些事？',
-    answerLead: '项目启动清单里列出了开工前必须对齐的三项内容：',
-    bullets: [
-      '明确本期要解决的核心问题、MVP 范围，以及暂时不做的边界。',
-      '确认业务接口人、研发负责人与每周演示反馈节奏。',
-      '约定交付清单、测试用的真实业务样本以及上线验收标准。'
-    ],
-    sourceTitle: '项目协作手册',
-    sourceVersion: 'v1.4 · 交付规范',
-    sectionTitle: '第 1 节 · 启动准备',
-    docHeading: '项目启动前确认清单',
-    quote: '启动项目前，应书面明确业务目标、接口人分工、本期边界与验收标准，并由双方负责人确认。',
-    docContext:
-      '把范围和验收标准在动工前落到纸面上，能减少开发过程中的理解偏差和返工成本。',
-    maintainer: '项目交付负责人'
-  },
-  {
-    id: 'quote-change',
-    tag: '交期与报价变更',
-    question: '客户临时改了交期或报价，流程怎么留痕？',
-    answerLead: '涉及交期调整或金额变动时，需要完成以下留痕动作：',
-    bullets: [
-      '在原订单记录下新增变更备注，写清变动原因和客户确认依据。',
-      '交期提前或报价变动超过约定幅度时，触发负责人二次复核。',
-      '复核通过后同步更新排期视图，系统自动记录操作人与时间戳。'
-    ],
-    sourceTitle: '订单与变更管理规范',
-    sourceVersion: 'v2.0 · 业务规则',
-    sectionTitle: '第 4 节 · 变更留痕',
-    docHeading: '交期与报价修改规范',
-    quote: '任何影响交付时间或结算金额的修改，均不得仅在群聊口头确认，必须在系统记录中完成负责人复核留痕。',
-    docContext:
-      '变更记录直接挂在订单详情下面，跟单、财务和交付打开同一个页面就能看到最新版本。',
-    maintainer: '运营与交付管理组'
-  }
+export const SOLUTION_LIST: readonly SolutionSpec[] = [
+  SOLUTIONS.operations,
+  SOLUTIONS.miniprogram,
+  SOLUTIONS.agent,
+  SOLUTIONS.workflow
 ];
-
-export interface WorkflowAmountPreset {
-  id: 'small' | 'large';
-  label: string;
-  itemTitle: string;
-  amountText: string;
-  ruleMatch: string;
-  approverTitle: string;
-  approverRole: string;
-}
-
-export const WORKFLOW_PRESETS: Record<'small' | 'large', WorkflowAmountPreset> = {
-  small: {
-    id: 'small',
-    label: '小额采购（¥3,200）',
-    itemTitle: '办公外设与配件采购',
-    amountText: '¥ 3,200.00',
-    ruleMatch: '金额 ≤ ¥5,000',
-    approverTitle: '部门负责人审批',
-    approverRole: '部门负责人 · 待人工审批'
-  },
-  large: {
-    id: 'large',
-    label: '大额采购（¥12,800）',
-    itemTitle: '云服务器年度续费',
-    amountText: '¥ 12,800.00',
-    ruleMatch: '金额 ＞ ¥5,000',
-    approverTitle: '财务负责人审批',
-    approverRole: '财务负责人 · 待人工审批'
-  }
-};

@@ -19,7 +19,7 @@ export const SITE = {
   nav: [
     { id: 'home', label: '首页', href: 'index.html' },
     { id: 'capabilities', label: '核心业务', href: 'capabilities.html' },
-    { id: 'work', label: '方案原型', href: 'work.html' },
+    { id: 'work', label: '解决方案', href: 'work.html' },
     { id: 'about', label: '关于我们', href: 'about.html' }
   ] satisfies readonly NavItem[]
 } as const;
