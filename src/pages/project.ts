@@ -1,5 +1,5 @@
 import '../styles/main.css';
-import { initScrollReveals, initShell } from '../components/shell';
+import { initOpticalSurfaces, initScrollReveals, initShell, initSlidingTabs, mountLiveVisuals } from '../components/shell';
 import { SOLUTIONS, type SolutionId } from '../data/concepts';
 
 function getSolutionFromQuery(): SolutionId {
@@ -12,7 +12,9 @@ function getSolutionFromQuery(): SolutionId {
 
 function initSolutionPage(): void {
   let currentId: SolutionId = getSolutionFromQuery();
+  const switchGroup = document.querySelector<HTMLElement>('[role="group"][aria-label="切换解决方案"]');
   const switcherButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-solution-switch]')];
+  const syncIndicator = initSlidingTabs(switchGroup);
 
   const setText = (id: string, value: string) => {
     const el = document.getElementById(id);
@@ -33,10 +35,12 @@ function initSolutionPage(): void {
 
     switcherButtons.forEach((btn) => {
       const active = btn.dataset.solutionSwitch === id;
+      btn.dataset.active = String(active);
       btn.className = active
-        ? 'pill-btn-solid px-4 py-1.5 text-xs sm:text-sm font-medium'
-        : 'pill-btn px-4 py-1.5 text-xs sm:text-sm text-neutral-300';
+        ? 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-black transition-colors'
+        : 'px-4 py-1.5 rounded-full text-xs sm:text-sm text-neutral-400 hover:text-white transition-colors';
     });
+    syncIndicator();
 
     setText('solution-category', `${spec.index} · ${spec.categoryTag}`);
     setText('solution-title', spec.title);
@@ -45,10 +49,10 @@ function initSolutionPage(): void {
     setText('solution-outcome', spec.outcome);
     setText('solution-cycle', spec.cycle);
 
-    const visualEl = document.getElementById('solution-visual') as HTMLImageElement | null;
+    const visualEl = document.getElementById('solution-visual');
     if (visualEl) {
-      visualEl.src = spec.image;
-      visualEl.alt = spec.imageAlt;
+      visualEl.dataset.liveVisual = spec.visualKind;
+      mountLiveVisuals(visualEl.parentElement ?? document);
     }
 
     const beforeEl = document.getElementById('solution-before-list');
@@ -80,12 +84,13 @@ function initSolutionPage(): void {
       usageEl.innerHTML = spec.usageSteps
         .map(
           (item) => `<div class="void-card rounded-2xl p-6">
-            <p class="text-xs font-mono text-neutral-500">第 ${item.step} 步</p>
-            <h3 class="mt-3 text-base font-semibold text-white">${item.title}</h3>
-            <p class="mt-2.5 text-sm text-neutral-400 leading-[1.75]">${item.detail}</p>
+            <p class="relative z-10 text-xs font-mono text-neutral-500">第 ${item.step} 步</p>
+            <h3 class="relative z-10 mt-3 text-base font-semibold text-white">${item.title}</h3>
+            <p class="relative z-10 mt-2.5 text-sm text-neutral-400 leading-[1.75]">${item.detail}</p>
           </div>`
         )
         .join('');
+      initOpticalSurfaces();
     }
 
     const deliverablesEl = document.getElementById('solution-deliverables');

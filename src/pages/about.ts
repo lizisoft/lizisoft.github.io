@@ -1,5 +1,6 @@
 import '../styles/main.css';
-import { copyToClipboard, initScrollReveals, initShell, showToast } from '../components/shell';
+import type { LiveVisualKind } from '../components/liveVisuals';
+import { copyToClipboard, initScrollReveals, initShell, mountLiveVisuals, showToast } from '../components/shell';
 import { CONSULT_SERVICE_OPTIONS, type ConsultServiceKey } from '../data/about';
 import { CORE_SERVICES } from '../data/services';
 import { SITE } from '../data/site';
@@ -9,14 +10,83 @@ function renderScopeSummary(): void {
   if (!list) return;
 
   list.innerHTML = CORE_SERVICES.map(
-    (service) => `<a href="capabilities.html#${service.id}" class="group py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-8">
+    (service) => `<a href="capabilities.html#${service.id}" data-preview-kind="${service.id}" class="group py-6 px-3 -mx-3 rounded-xl hover:bg-white/[0.03] transition-colors flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-8">
       <div class="flex items-baseline gap-4 shrink-0">
-        <span class="text-xs font-mono text-neutral-600">${service.number}</span>
-        <h3 class="text-base sm:text-lg font-medium text-white group-hover:text-neutral-300 transition-colors">${service.title}</h3>
+        <span class="text-xs font-mono text-neutral-600 group-hover:text-neutral-300 transition-colors">${service.number}</span>
+        <h3 class="text-base sm:text-lg font-medium text-white group-hover:translate-x-1 transition-transform">${service.title}</h3>
       </div>
       <p class="text-sm text-neutral-500 sm:text-right max-w-md leading-relaxed">${service.summary}</p>
     </a>`
   ).join('');
+
+  // 桌面端悬浮业务行时，平滑跟随展示对应的实时动态 60fps 前端演示微窗
+  if (!window.matchMedia('(pointer: fine)').matches) return;
+
+  let preview = document.getElementById('hover-visual-preview');
+  if (!preview) {
+    preview = document.createElement('div');
+    preview.id = 'hover-visual-preview';
+    preview.setAttribute('aria-hidden', 'true');
+    preview.innerHTML =
+      '<div id="hover-preview-stage" data-live-visual="product" data-live-always-active="true" class="w-full h-full"></div>';
+    document.body.appendChild(preview);
+    mountLiveVisuals(preview);
+  }
+  const previewStage = document.getElementById('hover-preview-stage');
+  if (!previewStage) return;
+
+  let targetX = -999;
+  let targetY = -999;
+  let curX = -999;
+  let curY = -999;
+  let visible = false;
+  let rafRunning = false;
+
+  const animatePreview = () => {
+    curX += (targetX - curX) * 0.16;
+    curY += (targetY - curY) * 0.16;
+    preview!.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) scale(${visible ? 1 : 0.92})`;
+
+    if (visible || Math.abs(targetX - curX) > 0.5 || Math.abs(targetY - curY) > 0.5) {
+      window.requestAnimationFrame(animatePreview);
+    } else {
+      rafRunning = false;
+    }
+  };
+
+  list.querySelectorAll<HTMLElement>('[data-preview-kind]').forEach((row) => {
+    row.addEventListener('pointerenter', (event) => {
+      const kind = row.dataset.previewKind as LiveVisualKind | undefined;
+      if (kind) {
+        previewStage.dataset.liveVisual = kind;
+        mountLiveVisuals(preview!);
+      }
+      const offsetX = Math.min(window.innerWidth - 310, event.clientX + 26);
+      const offsetY = Math.max(88, Math.min(window.innerHeight - 200, event.clientY - 90));
+      if (!visible) {
+        curX = offsetX;
+        curY = offsetY;
+      }
+      targetX = offsetX;
+      targetY = offsetY;
+      visible = true;
+      preview!.classList.add('is-visible');
+      if (!rafRunning) {
+        rafRunning = true;
+        window.requestAnimationFrame(animatePreview);
+      }
+    });
+
+    row.addEventListener('pointermove', (event) => {
+      targetX = Math.min(window.innerWidth - 310, event.clientX + 26);
+      targetY = Math.max(88, Math.min(window.innerHeight - 200, event.clientY - 90));
+    });
+  });
+
+  list.addEventListener('pointerleave', () => {
+    visible = false;
+    preview!.classList.remove('is-visible');
+  });
 }
 
 function initConsultSection(): void {

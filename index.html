@@ -16,13 +16,9 @@
     <!-- SITE_HEADER -->
 
     <main id="main">
-      <!-- 1. Hero：纯黑居中光学日蚀环 + 极简一句话 + 直接对话式需求输入栏 -->
+      <!-- 1. Hero：全屏 WebGL 光学日蚀主视窗（滚动时 3D 穿镜放大过渡为全站流体拓扑） -->
       <section aria-labelledby="hero-tagline" class="relative min-h-[calc(100vh-72px)] flex flex-col items-center justify-center pt-6 pb-20 px-6">
-        <div class="w-full max-w-[1280px] mx-auto">
-          <div class="relative w-full h-[220px] sm:h-[290px] lg:h-[320px] overflow-hidden">
-            <canvas id="eclipse-hero-canvas" aria-hidden="true" class="w-full h-full block"></canvas>
-          </div>
-        </div>
+        <div aria-hidden="true" class="w-full h-[240px] sm:h-[300px] lg:h-[330px] pointer-events-none"></div>
 
         <h1 id="hero-tagline" class="mt-4 text-center text-[18px] sm:text-[22px] font-normal tracking-wide text-neutral-200">
           产品思维驱动的全栈软件与 AI 开发工作室
@@ -32,35 +28,65 @@
           产品设计与全栈开发合二为一 · 从需求梳理、MVP 规划到研发上线端到端落地
         </p>
 
-        <!-- 极简三栏工作室核心定位条（替换原输入框） -->
-        <div class="mt-9 w-full max-w-[660px] rounded-2xl bg-[#0B0B0B] border border-white/[0.11] grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]">
-          <div class="px-5 py-4 text-center sm:text-left">
+        <!-- 极简三栏工作室核心定位条（近场 1px 银白光学边框） -->
+        <div class="spec-strip mt-9 w-full max-w-[660px] rounded-2xl grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]">
+          <div class="relative z-10 px-5 py-4 text-center sm:text-left">
             <p class="text-[11px] font-mono text-neutral-500">01 · 双背景直通</p>
             <p class="mt-1.5 text-sm font-medium text-white">需求评审即技术评估</p>
           </div>
-          <div class="px-5 py-4 text-center sm:text-left">
+          <div class="relative z-10 px-5 py-4 text-center sm:text-left">
             <p class="text-[11px] font-mono text-neutral-500">02 · 全栈与 AI</p>
             <p class="mt-1.5 text-sm font-medium text-white">官网 · 小程序 · 后台 · Agent</p>
           </div>
-          <div class="px-5 py-4 text-center sm:text-left">
+          <div class="relative z-10 px-5 py-4 text-center sm:text-left">
             <p class="text-[11px] font-mono text-neutral-500">03 · 预算可控</p>
             <p class="mt-1.5 text-sm font-medium text-white">先剪 MVP，拒绝堆砌</p>
           </div>
         </div>
 
-        <!-- 极简胶囊主次行动按钮 -->
+        <!-- 极简胶囊行动按钮（默认统一极简细线态，鼠标移到哪一项哪一项高亮为纯白选中态） -->
         <div class="mt-9 flex flex-wrap items-center justify-center gap-3.5">
-          <a href="about.html#contact" class="pill-btn-solid px-7 py-3 text-sm font-medium">
+          <a href="about.html#contact" class="pill-btn px-7 py-3 text-sm font-medium">
             预约沟通
           </a>
-          <a href="capabilities.html" class="pill-btn px-7 py-3 text-sm font-normal">
+          <a href="capabilities.html" class="pill-btn px-7 py-3 text-sm font-medium">
             核心业务
           </a>
-          <a href="work.html" class="pill-btn px-7 py-3 text-sm font-normal">
+          <a href="work.html" class="pill-btn px-7 py-3 text-sm font-medium">
             解决方案
           </a>
         </div>
       </section>
+
+      <!-- 极简单色扫描光束与低对比建筑字带 -->
+      <div aria-hidden="true" class="overflow-hidden border-y border-white/[0.07] py-4 select-none">
+        <div class="hairline-marquee-track items-center gap-12 text-xs tracking-[0.22em] uppercase text-white/[0.26]">
+          <span>LIZI STUDIO</span>
+          <span>·</span>
+          <span>产品梳理与原型规划</span>
+          <span>·</span>
+          <span>Web 官网与互动应用</span>
+          <span>·</span>
+          <span>微信 / 支付宝小程序</span>
+          <span>·</span>
+          <span>业务后台与管理系统</span>
+          <span>·</span>
+          <span>AI Agent 与工作流自动化</span>
+          <span>·</span>
+          <span>LIZI STUDIO</span>
+          <span>·</span>
+          <span>产品梳理与原型规划</span>
+          <span>·</span>
+          <span>Web 官网与互动应用</span>
+          <span>·</span>
+          <span>微信 / 支付宝小程序</span>
+          <span>·</span>
+          <span>业务后台与管理系统</span>
+          <span>·</span>
+          <span>AI Agent 与工作流自动化</span>
+          <span>·</span>
+        </div>
+      </div>
 
       <!-- 2. 核心业务：Moonshot 极简暗黑视觉卡片画廊（极少文字、大图留白） -->
       <section aria-labelledby="services-heading" class="py-24 lg:py-32">
@@ -79,9 +105,19 @@
             </a>
           </div>
 
-          <div id="moon-services-grid" class="mt-12 grid grid-cols-1 md:grid-cols-6 gap-5"></div>
+          <div id="moon-services-grid" data-velocity-tilt class="mt-12 grid grid-cols-1 md:grid-cols-6 gap-5 transition-transform duration-200 ease-out"></div>
         </div>
       </section>
+
+      <!-- 滚动驱动双向巨幕建筑字带（随滚轮实时左右错位滑动） -->
+      <div aria-hidden="true" class="kinetic-scroll-band py-10 sm:py-16 space-y-2">
+        <div data-scroll-x="-1" class="kinetic-scroll-line text-[48px] sm:text-[76px] lg:text-[96px]">
+          PRODUCT DESIGN · MVP ARCHITECTURE · FULL-STACK ENGINEERING · PRODUCT DESIGN ·
+        </div>
+        <div data-scroll-x="1" class="kinetic-scroll-line text-[48px] sm:text-[76px] lg:text-[96px]">
+          WEB APPS · MINI-PROGRAMS · ERP SYSTEMS · AI AGENTS · WORKFLOW AUTOMATION ·
+        </div>
+      </div>
 
       <!-- 3. 为什么选择我们 & 交付方式：Moonshot 标志性竖向进度条分栏展台 -->
       <section aria-labelledby="showcase-heading" class="py-24 lg:py-36">
@@ -110,9 +146,10 @@
         </div>
       </section>
 
-      <!-- 4. 底部透视网格 CTA：Moonshot「为未来而生，现已可用。」同款构图 -->
-      <section aria-labelledby="bottom-cta-heading" class="py-20 lg:py-28 overflow-hidden">
+      <!-- 4. 底部透视网格 CTA（支持鼠标 3D 透视视差 + 地平线扫光） -->
+      <section aria-labelledby="bottom-cta-heading" class="perspective-grid-wrap py-20 lg:py-28 overflow-hidden">
         <div class="max-w-[1100px] mx-auto px-6 sm:px-10">
+          <div aria-hidden="true" class="horizon-beam mb-1"></div>
           <div aria-hidden="true" class="perspective-grid-top"></div>
 
           <div class="relative z-10 -my-6 flex flex-col items-center text-center">
@@ -139,18 +176,18 @@
             </p>
 
             <div class="mt-9 flex flex-wrap items-center justify-center gap-3.5">
-              <a href="about.html#contact" class="pill-btn-solid px-7 py-3 text-sm font-medium">
+              <a href="about.html#contact" class="pill-btn px-7 py-3 text-sm font-medium">
                 在线填写需求单
               </a>
               <button
                 type="button"
                 data-copy="19932599869"
                 data-copy-label="微信 199 3259 9869"
-                class="pill-btn px-6 py-3 text-sm tabular-nums"
+                class="pill-btn px-6 py-3 text-sm font-medium tabular-nums"
               >
                 微信 199 3259 9869
               </button>
-              <a href="mailto:dingxinglizi@outlook.com" class="pill-btn px-6 py-3 text-sm">
+              <a href="mailto:dingxinglizi@outlook.com" class="pill-btn px-6 py-3 text-sm font-medium">
                 发邮件
               </a>
             </div>

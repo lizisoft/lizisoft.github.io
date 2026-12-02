@@ -41,22 +41,22 @@
 
         <!-- 老板最关心的 3 个指标：适合谁 / 解决什么 / 多久上线 -->
         <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="rounded-2xl bg-[#0A0A0A] border border-white/[0.09] px-5 py-4">
-            <p class="text-xs text-neutral-500">适用团队</p>
-            <p id="solution-audience" class="mt-1.5 text-sm font-medium text-white"></p>
+          <div class="spec-strip rounded-2xl px-5 py-4">
+            <p class="relative z-10 text-xs text-neutral-500">适用团队</p>
+            <p id="solution-audience" class="relative z-10 mt-1.5 text-sm font-medium text-white"></p>
           </div>
-          <div class="rounded-2xl bg-[#0A0A0A] border border-white/[0.09] px-5 py-4">
-            <p class="text-xs text-neutral-500">核心效果</p>
-            <p id="solution-outcome" class="mt-1.5 text-sm font-medium text-white"></p>
+          <div class="spec-strip rounded-2xl px-5 py-4">
+            <p class="relative z-10 text-xs text-neutral-500">核心效果</p>
+            <p id="solution-outcome" class="relative z-10 mt-1.5 text-sm font-medium text-white"></p>
           </div>
-          <div class="rounded-2xl bg-[#0A0A0A] border border-white/[0.09] px-5 py-4">
-            <p class="text-xs text-neutral-500">参考落地周期</p>
-            <p id="solution-cycle" class="mt-1.5 text-sm font-medium text-white"></p>
+          <div class="spec-strip rounded-2xl px-5 py-4">
+            <p class="relative z-10 text-xs text-neutral-500">参考落地周期</p>
+            <p id="solution-cycle" class="relative z-10 mt-1.5 text-sm font-medium text-white"></p>
           </div>
         </div>
 
-        <div class="mt-10 rounded-2xl overflow-hidden border border-white/[0.09] bg-[#0A0A0A]">
-          <img id="solution-visual" src="" alt="" class="w-full aspect-[16/9] max-h-[480px] object-cover block" />
+        <div class="void-card mt-10 rounded-2xl overflow-hidden bg-[#060608]">
+          <div id="solution-visual" data-live-visual="system" class="w-full aspect-[16/9] max-h-[460px]"></div>
         </div>
       </section>
 
@@ -66,13 +66,13 @@
           上线前后有什么变化？
         </h2>
         <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="rounded-2xl bg-[#080808] border border-white/[0.08] p-6 sm:p-8">
-            <p class="text-xs font-medium text-neutral-500">没有系统之前</p>
-            <ul id="solution-before-list" class="mt-5 space-y-4 text-sm text-neutral-400 leading-relaxed"></ul>
+          <div class="spec-strip rounded-2xl p-6 sm:p-8">
+            <p class="relative z-10 text-xs font-medium text-neutral-500">没有系统之前</p>
+            <ul id="solution-before-list" class="relative z-10 mt-5 space-y-4 text-sm text-neutral-400 leading-relaxed"></ul>
           </div>
-          <div class="rounded-2xl bg-[#111111] border border-white/[0.16] p-6 sm:p-8">
-            <p class="text-xs font-medium text-white">上线这套方案后</p>
-            <ul id="solution-after-list" class="mt-5 space-y-4 text-sm text-neutral-100 leading-relaxed"></ul>
+          <div class="spec-strip rounded-2xl p-6 sm:p-8">
+            <p class="relative z-10 text-xs font-medium text-white">上线这套方案后</p>
+            <ul id="solution-after-list" class="relative z-10 mt-5 space-y-4 text-sm text-neutral-100 leading-relaxed"></ul>
           </div>
         </div>
       </section>

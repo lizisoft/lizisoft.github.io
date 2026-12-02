@@ -1,27 +1,12 @@
 import '../styles/main.css';
-import serviceAiImg from '../assets/images/service-ai.jpg';
-import serviceMiniprogramImg from '../assets/images/service-miniprogram.jpg';
-import serviceProductImg from '../assets/images/service-product.jpg';
-import serviceSystemImg from '../assets/images/service-system.jpg';
-import serviceWebImg from '../assets/images/service-web.jpg';
-import { initScrollReveals, initShell } from '../components/shell';
-import type { ServiceKey } from '../data/home';
+import { initScrollReveals, initShell, mountLiveVisuals } from '../components/shell';
 import { CORE_SERVICES } from '../data/services';
-
-const SERVICE_VISUALS: Record<ServiceKey, { src: string; alt: string }> = {
-  product: { src: serviceProductImg, alt: '产品梳理与原型规划视觉' },
-  web: { src: serviceWebImg, alt: 'Web 官网与互动应用视觉' },
-  miniprogram: { src: serviceMiniprogramImg, alt: '小程序定制开发视觉' },
-  system: { src: serviceSystemImg, alt: '业务后台与管理系统视觉' },
-  ai: { src: serviceAiImg, alt: 'AI Agent 与工作流自动化视觉' }
-};
 
 function renderServices(): void {
   const container = document.getElementById('services-zig-zag');
   if (!container) return;
 
   container.innerHTML = CORE_SERVICES.map((service, index) => {
-    const visual = SERVICE_VISUALS[service.id];
     const imageFirst = index % 2 === 1;
 
     return `<section id="${service.id}" class="reveal-target py-16 lg:py-24 scroll-mt-20">
@@ -46,7 +31,7 @@ function renderServices(): void {
 
         <div class="lg:col-span-7 ${imageFirst ? 'lg:order-1' : ''}">
           <div class="void-card rounded-2xl overflow-hidden">
-            <img src="${visual.src}" alt="${visual.alt}" class="w-full aspect-video object-cover block" />
+            <div data-live-visual="${service.id}" class="w-full aspect-video"></div>
           </div>
         </div>
       </div>
@@ -55,5 +40,6 @@ function renderServices(): void {
 }
 
 renderServices();
-initShell();
+mountLiveVisuals();
+initShell(false);
 initScrollReveals();

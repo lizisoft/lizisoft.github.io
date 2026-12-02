@@ -1,33 +1,18 @@
 import '../styles/main.css';
-import serviceAiImg from '../assets/images/service-ai.jpg';
-import serviceMiniprogramImg from '../assets/images/service-miniprogram.jpg';
-import serviceProductImg from '../assets/images/service-product.jpg';
-import serviceSystemImg from '../assets/images/service-system.jpg';
-import serviceWebImg from '../assets/images/service-web.jpg';
-import { initEclipseHero } from '../components/eclipseHero';
-import { initScrollReveals, initShell } from '../components/shell';
-import { HOME_SERVICE_CARDS, SHOWCASE_SLIDES, type ServiceKey } from '../data/home';
-
-const SERVICE_IMAGES: Record<ServiceKey, { src: string; alt: string }> = {
-  product: { src: serviceProductImg, alt: '产品梳理与原型规划暗黑视觉' },
-  web: { src: serviceWebImg, alt: 'Web 官网与互动应用暗黑视觉' },
-  miniprogram: { src: serviceMiniprogramImg, alt: '小程序定制开发暗黑视觉' },
-  system: { src: serviceSystemImg, alt: '业务后台与管理系统暗黑视觉' },
-  ai: { src: serviceAiImg, alt: 'AI Agent 与工作流自动化暗黑视觉' }
-};
+import { initMagneticPills, initScrollReveals, initShell, mountLiveVisuals } from '../components/shell';
+import { HOME_SERVICE_CARDS, SHOWCASE_SLIDES } from '../data/home';
 
 function renderServiceGallery(): void {
   const grid = document.getElementById('moon-services-grid');
   if (!grid) return;
 
   grid.innerHTML = HOME_SERVICE_CARDS.map((card) => {
-    const img = SERVICE_IMAGES[card.id];
     const spanClass = card.wide ? 'md:col-span-3 aspect-[16/10]' : 'md:col-span-2 aspect-[4/3]';
 
     return `<a href="${card.href}" class="${spanClass} void-card reveal-target rounded-2xl block group">
-      <img src="${img.src}" alt="${img.alt}" class="absolute inset-0 w-full h-full object-cover opacity-85 group-hover:opacity-100" />
-      <div class="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent"></div>
-      <div class="absolute inset-x-0 bottom-0 p-6 sm:p-7">
+      <div data-live-visual="${card.id}" data-live-inset-bottom="0.30" class="absolute inset-0 w-full h-full"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black via-black/65 to-transparent pointer-events-none"></div>
+      <div class="absolute inset-x-0 bottom-0 p-6 sm:p-7 z-10 pointer-events-none">
         <p class="text-xs font-mono text-neutral-400">${card.index} · ${card.caption}</p>
         <h3 class="mt-2 text-lg sm:text-[21px] font-semibold tracking-tight text-white">${card.title}</h3>
       </div>
@@ -50,18 +35,15 @@ function initSplitShowcase(): void {
   let lastTick = Date.now();
   let hovered = false;
 
-  // 渲染右侧 3 张叠层暗黑视觉图
+  // 右侧：3 套实时运行的前端可视化业务引擎叠层切换
   stageEl.innerHTML = slides
-    .map((slide, idx) => {
-      const img = SERVICE_IMAGES[slide.imageKey];
-      return `<div data-showcase-visual="${idx}" data-active="${idx === 0}" class="showcase-visual">
-        <img src="${img.src}" alt="${img.alt}" class="w-full h-full object-cover block" />
-        <div class="absolute inset-0 bg-gradient-to-r from-black/55 via-transparent to-black/30 pointer-events-none"></div>
-      </div>`;
-    })
+    .map(
+      (slide, idx) => `<div data-showcase-visual="${idx}" data-active="${idx === 0}" class="showcase-visual rounded-2xl overflow-hidden border border-white/[0.12]">
+        <div data-live-visual="${slide.imageKey}" class="w-full h-full"></div>
+      </div>`
+    )
     .join('');
 
-  // 渲染左侧 Moonshot 同款竖向细长进度条
   indicatorsEl.innerHTML = slides
     .map(
       (slide, idx) => `<button
@@ -96,6 +78,7 @@ function initSplitShowcase(): void {
         <a href="${slide.href}" class="pill-btn px-6 py-2.5 text-sm">${slide.ctaLabel}</a>
       </div>
     </div>`;
+    initMagneticPills(copyEl);
   };
 
   const updateBars = (ratio: number) => {
@@ -153,8 +136,8 @@ function initSplitShowcase(): void {
   }, 80);
 }
 
-initEclipseHero();
 renderServiceGallery();
 initSplitShowcase();
-initShell();
+mountLiveVisuals();
+initShell(true);
 initScrollReveals();

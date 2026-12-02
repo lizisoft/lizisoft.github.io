@@ -1,7 +1,4 @@
-import serviceAiImg from '../assets/images/service-ai.jpg';
-import serviceMiniprogramImg from '../assets/images/service-miniprogram.jpg';
-import serviceProductImg from '../assets/images/service-product.jpg';
-import serviceSystemImg from '../assets/images/service-system.jpg';
+import type { LiveVisualKind } from '../components/liveVisuals';
 
 export type SolutionId = 'operations' | 'miniprogram' | 'agent' | 'workflow';
 
@@ -13,8 +10,7 @@ export interface SolutionSpec {
   categoryTag: string;
   filterCategory: 'system' | 'miniprogram' | 'ai' | 'workflow';
   serviceKey: 'system' | 'miniprogram' | 'ai';
-  image: string;
-  imageAlt: string;
+  visualKind: LiveVisualKind;
   oneLiner: string;
   audience: string;
   outcome: string;
@@ -35,8 +31,7 @@ export const SOLUTIONS: Record<SolutionId, SolutionSpec> = {
     categoryTag: '业务后台',
     filterCategory: 'system',
     serviceKey: 'system',
-    image: serviceSystemImg,
-    imageAlt: '客户订单与业务管理后台视觉图',
+    visualKind: 'system',
     oneLiner: '把微信群派活和零散 Excel 收进同一套后台，客户跟进、订单进度和业绩汇总一屏看清。',
     audience: '贸易、服务、项目交付等成长型团队',
     outcome: '进度透明、减少漏单错单',
@@ -84,8 +79,7 @@ export const SOLUTIONS: Record<SolutionId, SolutionSpec> = {
     categoryTag: '小程序定制',
     filterCategory: 'miniprogram',
     serviceKey: 'miniprogram',
-    image: serviceMiniprogramImg,
-    imageAlt: '微信与支付宝商业小程序定制视觉图',
+    visualKind: 'miniprogram',
     oneLiner: '在微信里直接跑通展示、预约下单、在线支付与会员复购，把流量沉淀在自己的私域里。',
     audience: '独立品牌、本地服务、消费零售与私域运营团队',
     outcome: '成交路径更短、客户留存更高',
@@ -133,8 +127,7 @@ export const SOLUTIONS: Record<SolutionId, SolutionSpec> = {
     categoryTag: 'AI 落地应用',
     filterCategory: 'ai',
     serviceKey: 'ai',
-    image: serviceAiImg,
-    imageAlt: '企业 AI 知识库与客服助手视觉图',
+    visualKind: 'ai',
     oneLiner: '把产品手册、报价规则和公司制度装进专属 AI 助手，员工和客户随时问、秒出准确答案。',
     audience: '产品线多、新人培养慢、重复答疑耗时的企业',
     outcome: '减少 70%+ 重复问询、统一对外口径',
@@ -182,8 +175,7 @@ export const SOLUTIONS: Record<SolutionId, SolutionSpec> = {
     categoryTag: '工作流自动化',
     filterCategory: 'workflow',
     serviceKey: 'ai',
-    image: serviceProductImg,
-    imageAlt: '日常审批与跨工具自动化视觉图',
+    visualKind: 'workflow',
     oneLiner: '打通表单、表格、业务后台和微信提醒，让采购审批、数据汇总和异常通知自动流转。',
     audience: '每天大量手工导表、群里催审批、跨软件搬数据的团队',
     outcome: '解放重复人工、流程不再卡壳漏单',
