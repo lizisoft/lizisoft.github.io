@@ -409,7 +409,7 @@ function initProjectPage(): void {
     const nextSpec = CONCEPTS[spec.nextId];
     activeView = spec.tabs[0].id;
 
-    document.title = `${spec.name} · ${spec.subtitle} — 栗子软件科技`;
+    document.title = `${spec.subtitle} — 栗子软件科技`;
     if (syncUrl) {
       const nextUrl = new URL(window.location.href);
       nextUrl.searchParams.set('project', conceptId);
@@ -424,10 +424,10 @@ function initProjectPage(): void {
     });
 
     setText('project-category', spec.categoryTag);
-    setText('project-title', `${spec.name} · ${spec.subtitle}`);
+    setText('project-title', spec.subtitle);
     setText('project-description', spec.shortSummary);
-    setText('demo-brand-icon', spec.name[0] ?? 'L');
-    setText('demo-brand-name', spec.name);
+    setText('demo-brand-icon', spec.name);
+    setText('demo-brand-name', spec.subtitle);
 
     setText('context-title', spec.contextTitle);
     setText('context-copy', spec.contextBody);
@@ -469,7 +469,7 @@ function initProjectPage(): void {
     const nextLink = document.getElementById('next-project-link') as HTMLAnchorElement | null;
     if (nextLink) {
       nextLink.href = `project.html?project=${nextSpec.id}`;
-      nextLink.textContent = `${nextSpec.name} · ${nextSpec.subtitle} →`;
+      nextLink.textContent = `${nextSpec.subtitle} →`;
     }
 
     tabsContainer.innerHTML = spec.tabs

@@ -36,7 +36,7 @@ export interface ConceptSpec {
 export const CONCEPTS: Record<ConceptId, ConceptSpec> = {
   operations: {
     id: 'operations',
-    name: '序章',
+    name: '01',
     subtitle: '业务管理后台',
     categoryTag: '业务后台与管理系统',
     filterCategory: 'system',
@@ -76,7 +76,7 @@ export const CONCEPTS: Record<ConceptId, ConceptSpec> = {
   },
   agent: {
     id: 'agent',
-    name: '知间',
+    name: '02',
     subtitle: '企业知识 Agent',
     categoryTag: 'AI Agent',
     filterCategory: 'ai',
@@ -116,7 +116,7 @@ export const CONCEPTS: Record<ConceptId, ConceptSpec> = {
   },
   workflow: {
     id: 'workflow',
-    name: '有序',
+    name: '03',
     subtitle: '审批工作流',
     categoryTag: '工作流自动化',
     filterCategory: 'workflow',

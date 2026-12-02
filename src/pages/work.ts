@@ -15,7 +15,7 @@ function renderCards(): void {
           <div class="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent"></div>
           <div class="absolute inset-x-0 bottom-0 p-6">
             <p class="text-xs font-mono text-neutral-400">0${idx + 1} · ${item.categoryTag}</p>
-            <h2 class="mt-2 text-xl font-semibold text-white">${item.name} · ${item.subtitle}</h2>
+            <h2 class="mt-2 text-xl font-semibold text-white">${item.subtitle}</h2>
             <p class="mt-2 text-xs sm:text-[13px] text-neutral-400 line-clamp-2 leading-relaxed">${item.shortSummary}</p>
           </div>
         </a>
